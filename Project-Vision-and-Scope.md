@@ -1,4 +1,4 @@
-# Project Vision and Scope
+
 
 ## Vision
 
