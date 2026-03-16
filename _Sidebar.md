@@ -1,5 +1,3 @@
-## Plant App Wiki
-
 - [[Home]]
 - [[Project Vision and Scope]]
 - [[Problem Statement]]
