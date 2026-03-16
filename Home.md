@@ -67,7 +67,6 @@ At the moment, the repository is primarily implemented around **leaf-based image
 | CNN baseline models | Implemented |
 | XGBoost baseline | Implemented |
 | CLI-based training/evaluation | Implemented |
-| Root image analysis | Planned extension |
 | Leaf-to-root disease linkage engine | Planned extension |
 | Mobile / end-user diagnosis app | In progress as project direction |
 
