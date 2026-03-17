@@ -1,5 +1,3 @@
-
-
 ## Vision
 
 The vision of the Plant App is to create a practical, explainable, and scalable disease detection platform for **Solanaceae crops** that can infer plant health from visible symptoms and eventually connect **leaf-level evidence** to **likely root-level disease states**.
@@ -33,7 +31,7 @@ The current repository covers the computational foundation needed for the app:
 - disease region segmentation,
 - disease severity quantification,
 - CNN classification baselines,
-- XGBoost baselines,
+- Random Forest ensemble classification,
 - feature extraction,
 - train/validation/test splitting,
 - evaluation scripts, and
@@ -51,6 +49,7 @@ The full application scope includes both the **implemented system** and the **pl
 - Disease colour segmentation
 - Severity percentage estimation
 - Leaf disease classification
+- Feature-based evidence generation
 - Model evaluation and testing
 
 ### Planned extension
@@ -74,6 +73,7 @@ The project is designed to generate:
 - severity estimates,
 - confidence-aware outputs,
 - interpretable preprocessing results,
+- engineered feature evidence,
 - future root-disease likelihood suggestions,
 - exportable models, and
 - reproducible pipelines for experimentation.
