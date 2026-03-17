@@ -90,6 +90,3 @@ The project can evolve toward several linkage methods:
 - **Hierarchical classification**: foliar class first, root-origin hypothesis second
 - **Graph-based disease ontology**: symptom nodes linked to disease and organ-level effects
 
-## Why this page matters
-
-This page defines what makes the Plant App different from a standard leaf classifier. The project’s real value is in building a bridge from **surface symptom recognition** to **deeper plant-health reasoning**.
