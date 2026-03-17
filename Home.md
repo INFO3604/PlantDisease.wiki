@@ -2,25 +2,26 @@
 
 Welcome to the official wiki for the **Plant App** project.
 
-This project is building an intelligent plant health application for the **Solanaceae family** with a special focus on **connecting visible leaf symptoms to likely root-zone disease conditions**. The long-term goal is to help growers, students, and researchers move beyond isolated leaf classification toward **whole-plant diagnosis**, where root problems and leaf symptoms are interpreted together.
+This project is building an intelligent plant-health application around the idea that **visible leaf symptoms can help flag deeper root-zone problems**. The long-term vision is a **Solanaceae-focused diagnostic app** that does not stop at leaf classification, but uses leaf evidence to guide users toward likely root disease checks, root inspection steps, and better whole-plant reasoning.
 
 ## What this project is about
 
-The Plant App combines computer vision, preprocessing, and machine learning to:
+The current codebase combines computer vision, preprocessing, feature engineering, and machine learning to:
 
 - identify disease patterns from plant imagery,
 - segment diseased regions and estimate severity,
-- classify disease categories using CNN and XGBoost baselines,
+- classify disease categories with **CNN** and **Random Forest** backends,
+- extract interpretable features from segmented disease regions,
 - support a future app workflow where **leaf evidence is linked to root disease hypotheses**, and
-- focus the problem inside the **Solanaceae crop family**.
+- keep the broader product direction centered on **Solanaceae diagnosis**.
 
 ## Why this matters
 
-In real growing conditions, root disease often appears indirectly through the leaves. A plant may show chlorosis, necrosis, wilting, curling, or general stress above ground while the underlying issue is actually occurring below the soil line. A practical app should therefore do more than say “the leaf looks diseased.” It should help answer:
+In real growing conditions, root disease often appears indirectly through the leaves. A plant may show chlorosis, necrosis, reduced vigor, or irregular spotting above ground while the underlying problem is actually occurring below the soil line. A practical app should therefore do more than say “the leaf looks diseased.” It should help answer:
 
 - **What is the visible leaf disease or stress pattern?**
-- **Could this point to a root-zone problem?**
-- **How severe is the damage?**
+- **How severe is the visible damage?**
+- **Could this point to a root-zone issue or systemic stress?**
 - **What should the user inspect next?**
 
 That is the central idea behind this Plant App.
@@ -32,14 +33,15 @@ The current repository already contains a strong **leaf-image disease detection 
 - image preprocessing,
 - disease segmentation,
 - severity quantification,
+- a dedicated **feature extraction layer**,
 - CNN baselines using MobileNetV3 and EfficientNet,
-- XGBoost baselines using hand-crafted features,
+- a **Random Forest ensemble** trained on engineered features,
 - CLI scripts for preprocessing, training, and evaluation, and
-- automated tests.
+- automated tests for core components.
 
-At the moment, the repository is primarily implemented around **leaf-based image analysis**. The **root-disease linkage** is the next major application layer and research extension. In this wiki, that distinction is made clearly:
+At the moment, the repository is still primarily implemented around **leaf-based image analysis**. The **leaf-to-root linkage engine** remains the next major application layer and research extension. In this wiki, that distinction is made clearly:
 
-- **Current system** = leaf disease processing and classification
+- **Current system** = leaf disease preprocessing, feature extraction, and classification
 - **Expanded app vision** = leaf-to-root disease linkage for Solanaceae diagnosis
 
 ## Core pages
@@ -50,6 +52,7 @@ At the moment, the repository is primarily implemented around **leaf-based image
 - [[Disease Linkage Concept]]
 - [[System Architecture]]
 - [[Preprocessing Pipeline]]
+- [[Feature Extraction]]
 - [[Modeling Approach]]
 - [[App Workflow]]
 - [[Repository Structure]]
@@ -64,9 +67,11 @@ At the moment, the repository is primarily implemented around **leaf-based image
 | --- | --- |
 | Leaf disease preprocessing | Implemented |
 | Disease severity estimation | Implemented |
+| Feature extraction pipeline | Implemented |
 | CNN baseline models | Implemented |
-| XGBoost baseline | Implemented |
+| Random Forest ensemble | Implemented |
 | CLI-based training/evaluation | Implemented |
+| Root image analysis | Planned extension |
 | Leaf-to-root disease linkage engine | Planned extension |
 | Mobile / end-user diagnosis app | In progress as project direction |
 
@@ -79,9 +84,10 @@ If you are new to the project, start with these pages:
 3. [[Disease Linkage Concept]]
 4. [[System Architecture]]
 5. [[Preprocessing Pipeline]]
-6. [[Modeling Approach]]
-7. [[Roadmap]]
+6. [[Feature Extraction]]
+7. [[Modeling Approach]]
+8. [[Roadmap]]
 
 ## Summary
 
-The Plant App is not just a classifier. It is a developing **decision-support system** for Solanaceae disease diagnosis. The present codebase provides the technical foundation through leaf analysis, while the broader application vision extends that work into **root-linked plant health inference**.
+The Plant App is not just a classifier. It is a developing **decision-support system** for crop disease diagnosis. The present codebase provides the technical foundation through leaf analysis, interpretable feature engineering, and dual modeling backends, while the broader application vision extends that work into **root-linked plant health inference**.
