@@ -1,9 +1,11 @@
+# Modeling Approach
+
 ## Overview
 
-The Plant App uses two major modeling strategies in the current repository:
+The current repository uses two major modeling strategies:
 
 - **CNN baselines** for deep learning-based image classification
-- **XGBoost baselines** for feature-engineered classification
+- **Random Forest ensemble modeling** for feature-engineered classification
 
 This dual approach is useful because it balances representation learning with interpretability and benchmarking.
 
@@ -30,35 +32,48 @@ CNNs are well suited for image classification because they learn hierarchical vi
 The repository’s CNN approach includes:
 
 - transfer learning,
-- custom classifier head,
+- a custom classifier head,
 - top-k predictions,
 - uncertainty thresholding,
 - TorchScript export,
 - ONNX export,
 - checkpoint support.
 
-These features make the models more practical for real application use.
+These features make the CNN models more practical for real application use.
 
-## XGBoost baseline
+## Random Forest ensemble
 
-The XGBoost baseline uses hand-crafted image features including:
+The classical ML pathway now uses a **Random Forest ensemble** rather than XGBoost.
 
-- HSV histograms,
-- LBP features,
-- GLCM features.
+This model learns from the project’s engineered **55-feature vector**, which combines:
 
-### Why XGBoost matters here
+- Gabor texture measurements,
+- CIELAB colour statistics,
+- severity ratios,
+- lesion morphology features.
 
-This baseline is valuable because it:
+### Why Random Forest matters here
 
-- provides a non-deep-learning comparison,
-- can train efficiently,
-- offers interpretable feature importance,
-- helps verify whether performance comes from the preprocessing and features rather than only from heavy deep learning.
+This backend is valuable because it:
 
-## Why both baselines are useful
+- provides a strong non-deep-learning comparison,
+- works naturally with structured feature vectors,
+- supports interpretable feature importance,
+- trains quickly,
+- gives the project a more explainable baseline.
 
-A serious project benefits from more than one modeling route. Using both CNN and XGBoost supports:
+### Why feature-engineered modeling is important
+
+A feature-engineered model is especially useful in this project because the final app is expected to move beyond plain classification. Structured features are easier to connect to:
+
+- disease explanations,
+- expert heuristics,
+- leaf-to-root linkage rules,
+- future diagnostic evidence summaries.
+
+## Why both backends are useful
+
+A serious project benefits from more than one modeling route. Using both CNN and Random Forest supports:
 
 - benchmarking,
 - error comparison,
@@ -73,6 +88,7 @@ In the completed Plant App, the classifier output should not be the final answer
 - disease class,
 - confidence,
 - severity,
+- feature evidence,
 - crop context,
 - root-linkage rules or probabilities.
 
@@ -92,5 +108,6 @@ The modeling approach should remain scientifically honest:
 
 - classification outputs are evidence,
 - severity is evidence,
+- extracted features are evidence,
 - linkage is an inference layer,
 - the app should expose uncertainty rather than overclaim certainty.
