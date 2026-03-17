@@ -1,6 +1,8 @@
+
+
 ## Overview
 
-The repository is organized as a modular machine learning project. This is important because it keeps preprocessing, training, evaluation, and utility logic separated.
+The repository is organized as a modular machine learning project. This is important because it keeps preprocessing, feature engineering, training, evaluation, and utility logic separated.
 
 ## Top-level structure
 
@@ -9,11 +11,16 @@ PlantDisease/
 ├── src/plantdisease/
 │   ├── config.py
 │   ├── data/
-│   │   ├── download.py
 │   │   ├── ingestion.py
 │   │   ├── splits.py
 │   │   └── preprocess/
+│   ├── features/
+│   │   └── extract_features.py
 │   ├── models/
+│   │   ├── cnn_baseline.py
+│   │   ├── rf_ensemble.py
+│   │   ├── evaluate.py
+│   │   └── train.py
 │   └── utils/
 ├── scripts/
 ├── tests/
@@ -35,7 +42,6 @@ Contains the main project source code.
 
 Handles:
 
-- downloading,
 - loading,
 - splitting,
 - preprocessing-related workflows.
@@ -46,44 +52,47 @@ Contains the image preprocessing modules, including:
 
 - background removal,
 - denoising,
-- contrast enhancement,
 - disease segmentation,
 - shadow handling,
-- resizing and standardization,
-- augmentation.
+- resizing and standardization.
+
+### `src/plantdisease/features/`
+
+Contains the dedicated feature engineering layer.
+
+This is where the repository converts processed leaf imagery and disease masks into structured numeric descriptors that can be used for traditional machine learning and future evidence-based reasoning.
 
 ### `src/plantdisease/models/`
 
 Contains the modeling logic for:
 
 - CNN baselines,
-- XGBoost baselines,
+- Random Forest ensemble classification,
 - evaluation,
-- feature extraction,
 - training support.
 
 ### `scripts/`
 
 Contains command-line scripts for:
 
-- dataset download,
-- preprocessing,
-- training,
+- demo preprocessing,
+- creating splits,
+- CNN training,
+- Random Forest training,
 - evaluation,
-- testing demos,
 - inference.
 
 ### `tests/`
 
-Contains the test suite for preprocessing, CNN, XGBoost, and data splits.
+Contains the test suite for preprocessing, CNNs, Random Forest, and data splits.
 
 ### `data/`
 
-Contains raw and processed project data assets, feature outputs, demo input, and generated outputs.
+Contains raw and processed project data assets, extracted feature files, demo input, and generated outputs.
 
 ## Why the structure is useful for the app
 
-Because the repository is modular, it can evolve into an application more cleanly. For example, a future app layer can call the preprocessing and model modules without mixing UI logic directly into training scripts.
+Because the repository is modular, it can evolve into an application more cleanly. A future app layer can call the preprocessing, feature extraction, and model modules without mixing UI logic directly into training scripts.
 
 ## Suggested future additions
 
