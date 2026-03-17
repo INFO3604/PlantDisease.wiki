@@ -1,5 +1,3 @@
-
-
 ## Core problem
 
 Plant diseases are often diagnosed too late, too narrowly, or with too much dependence on expert inspection. In many cases, the visible symptom appears on the leaf, but the origin of the problem lies deeper in the plant system, especially in the roots or root zone.
@@ -63,8 +61,9 @@ The current codebase addresses the problem in stages:
 3. reduce noise and lighting distortion,
 4. segment diseased areas,
 5. quantify severity,
-6. classify disease using CNN and XGBoost baselines,
-7. prepare for future leaf-to-root linkage.
+6. extract interpretable features from visible symptoms,
+7. classify disease using CNN and Random Forest backends,
+8. prepare for future leaf-to-root linkage.
 
 ## End goal
 
