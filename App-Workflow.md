@@ -1,3 +1,5 @@
+# App Workflow
+
 ## Goal
 
 The Plant App workflow should be simple for the user while remaining technically rigorous underneath.
@@ -28,6 +30,7 @@ The app computes:
 
 - segmented disease regions,
 - severity percentage,
+- extracted visual features,
 - leaf disease prediction,
 - confidence estimate.
 
@@ -73,11 +76,13 @@ flowchart LR
     A[Leaf image] --> B[Preprocessing]
     B --> C[Segmentation]
     C --> D[Severity]
-    C --> E[Classification]
-    D --> F[Diagnostic summary]
+    C --> E[Feature extraction]
+    C --> F[Classification]
     E --> F
-    F --> G[Root-linkage reasoning]
-    G --> H[User-facing explanation]
+    D --> G[Diagnostic summary]
+    F --> G
+    G --> H[Root-linkage reasoning]
+    H --> I[User-facing explanation]
 ```
 
 ## Design priorities
