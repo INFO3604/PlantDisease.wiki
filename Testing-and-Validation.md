@@ -1,3 +1,4 @@
+
 ## Why validation matters
 
 A plant disease app needs more than a training script. It needs evidence that its components behave consistently and can be trusted during development.
@@ -8,23 +9,22 @@ The repository includes:
 
 - preprocessing tests,
 - CNN tests,
-- XGBoost tests,
+- Random Forest ensemble tests,
 - data split tests,
 - visual pipeline testing.
 
-## Unit test coverage
+## What is currently covered
 
-The current repository reports:
+The documented test coverage includes:
 
-- 21 preprocessing tests,
-- 17 CNN tests,
-- 18 XGBoost tests,
-- 3 data split tests,
-- 61 total tests passing.
+- CNN initialization, forward pass, export, and training behavior,
+- Random Forest training, prediction, evaluation, save/load, and feature importance,
+- preprocessing filters and utilities,
+- train/validation/test split validation.
 
 ## Visual pipeline validation
 
-The repository also includes a visual pipeline test across 28 images and 7 disease classes with successful segmentation results reported in the current documentation.
+The repository also includes demo-style visual testing so the preprocessing and segmentation stages can be inspected qualitatively rather than only through metrics.
 
 ## Why this is important for the future app
 
