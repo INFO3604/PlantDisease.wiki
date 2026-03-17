@@ -1,3 +1,5 @@
+
+
 ## Phase 1: Completed foundation
 
 This phase is already strongly represented in the repository.
@@ -8,8 +10,9 @@ This phase is already strongly represented in the repository.
 - image preprocessing pipeline,
 - disease segmentation,
 - severity quantification,
+- dedicated feature extraction,
 - CNN baselines,
-- XGBoost baseline,
+- Random Forest ensemble,
 - CLI workflows,
 - automated tests,
 - export support.
@@ -38,7 +41,7 @@ This phase is already strongly represented in the repository.
 
 ### Goals
 
-- support leaf image input,
+- support leaf + root image input,
 - support metadata such as watering, drainage, soil conditions, and symptom history,
 - compare leaf and root evidence jointly,
 - produce stronger diagnostic confidence.
