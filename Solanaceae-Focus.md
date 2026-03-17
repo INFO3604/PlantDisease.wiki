@@ -1,3 +1,5 @@
+# Solanaceae Focus
+
 ## Why the project is centered on Solanaceae
 
 The Plant App is deliberately focused on the **Solanaceae family** instead of trying to diagnose every crop type at once. This makes the problem more biologically coherent and more practical for a research-driven machine learning system.
