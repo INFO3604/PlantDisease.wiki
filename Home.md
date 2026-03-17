@@ -71,7 +71,6 @@ At the moment, the repository is still primarily implemented around **leaf-based
 | CNN baseline models | Implemented |
 | Random Forest ensemble | Implemented |
 | CLI-based training/evaluation | Implemented |
-| Root image analysis | Planned extension |
 | Leaf-to-root disease linkage engine | Planned extension |
 | Mobile / end-user diagnosis app | In progress as project direction |
 
