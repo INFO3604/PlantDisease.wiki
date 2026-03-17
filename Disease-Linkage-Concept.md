@@ -1,3 +1,5 @@
+# Disease Linkage Concept
+
 ## Main idea
 
 The defining idea behind the Plant App is the linkage between **leaf symptoms** and **root disease conditions**.
