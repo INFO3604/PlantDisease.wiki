@@ -1,3 +1,5 @@
+# System Architecture
+
 ## Overview
 
 The Plant App architecture can be understood as two connected layers:
@@ -14,13 +16,14 @@ flowchart TD
     A[User captures leaf image] --> B[Image preprocessing pipeline]
     B --> C[Disease segmentation and severity estimation]
     C --> D[Feature path 1: CNN classifier]
-    C --> E[Feature path 2: XGBoost classifier]
-    D --> F[Leaf disease prediction]
-    E --> F
-    F --> G[Confidence-aware result]
-    G --> H[Future linkage engine]
-    H --> I[Possible root-disease hypothesis]
-    I --> J[User guidance and next inspection step]
+    C --> E[Feature path 2: 55-feature extraction]
+    E --> F[Random Forest ensemble]
+    D --> G[Leaf disease prediction]
+    F --> G
+    G --> H[Confidence-aware result]
+    H --> I[Future linkage engine]
+    I --> J[Possible root-disease hypothesis]
+    J --> K[User guidance and next inspection step]
 ```
 
 ## Implemented architecture
@@ -29,10 +32,9 @@ flowchart TD
 
 The repository includes modules for:
 
-- dataset download,
 - ingestion,
 - preprocessing,
-- feature extraction, and
+- feature extraction,
 - train/validation/test splits.
 
 ### 2. Preprocessing layer
@@ -43,17 +45,27 @@ This is one of the strongest parts of the current system. It handles:
 - resizing and standardization,
 - shadow correction,
 - disease segmentation,
-- severity quantification,
-- augmentation support.
+- severity quantification.
 
-### 3. Modeling layer
+### 3. Feature engineering layer
 
-Two baseline families are included:
+The repository now includes an explicit feature engineering stage between segmentation and classical ML prediction.
+
+This layer converts visual disease evidence into:
+
+- texture features,
+- colour statistics,
+- severity ratios,
+- morphology descriptors.
+
+### 4. Modeling layer
+
+Two backend families are included:
 
 - **CNN models** for deep feature learning
-- **XGBoost models** for engineered feature classification
+- **Random Forest ensemble** for engineered-feature classification
 
-### 4. Evaluation and testing layer
+### 5. Evaluation and testing layer
 
 The repository includes evaluation logic, CLI scripts, and test suites for preprocessing, models, and dataset splitting.
 
@@ -68,6 +80,7 @@ This layer would consume:
 - predicted leaf class,
 - severity score,
 - confidence score,
+- feature evidence,
 - crop identity,
 - optional environmental metadata,
 - optional root imagery.
@@ -87,7 +100,7 @@ A mobile or web app would likely provide:
 - crop selection,
 - results page,
 - explanation panel,
-- severity visualisation,
+- severity visualization,
 - suspected root-link indicators,
 - care or inspection guidance.
 
@@ -103,14 +116,8 @@ A future deployment version may also need:
 
 ## Deployment thinking
 
-The codebase already supports export formats useful for deployment, including:
-
-- TorchScript,
-- ONNX,
-- confidence-aware prediction outputs.
-
-That means the repository is not just an experiment; it is already structured with deployment in mind.
+The codebase already supports deployment-oriented export features on the CNN side and practical CLI workflows on the feature-engineered side. That means the repository is not just an experiment; it is already structured with deployment in mind.
 
 ## Architectural strength
 
-The biggest architectural strength is that the project is already modular. That modularity makes it easier to attach the future app layer without rewriting the whole repository.
+The biggest architectural strength is that the project is modular. That modularity makes it easier to attach the future app layer without rewriting the whole repository.
