@@ -1,3 +1,5 @@
+# Glossary
+
 ## Chlorosis
 
 Yellowing of plant tissue, often associated with stress, nutrient problems, or disease.
@@ -22,21 +24,21 @@ A modeling approach where a network pretrained on a large dataset is adapted for
 
 Convolutional Neural Network, a deep learning model commonly used for image analysis.
 
-## XGBoost
+## Random Forest
 
-An optimized gradient boosting method that works well on structured feature inputs.
+An ensemble machine learning method that combines many decision trees and is well suited to structured feature inputs.
 
-## HSV
+## Gabor features
 
-Hue, Saturation, Value colour space. It is useful for color-based image analysis.
+Texture descriptors extracted by applying Gabor filters at multiple orientations and frequencies.
 
-## LBP
+## CIELAB
 
-Local Binary Patterns, a texture descriptor used in computer vision.
+A colour space that separates lightness from colour-opponent channels, making it useful for more stable colour analysis.
 
-## GLCM
+## Morphology features
 
-Gray-Level Co-occurrence Matrix, a texture analysis method.
+Numeric descriptors of lesion shape and structure, such as area, perimeter, circularity, eccentricity, solidity, and extent.
 
 ## Uncertainty threshold
 
