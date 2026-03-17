@@ -1,4 +1,4 @@
-# Disease Linkage Concept
+
 
 ## Main idea
 
