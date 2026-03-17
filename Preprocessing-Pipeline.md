@@ -1,4 +1,3 @@
-
 ## Why preprocessing matters
 
 Preprocessing is central to the Plant App because plant images are rarely clean in real settings. Lighting, background clutter, shadows, and noise can reduce model quality. The project addresses this with a structured preprocessing pipeline before classification.
