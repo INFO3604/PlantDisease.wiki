@@ -1,52 +1,60 @@
-
-
-## Phase 1: Completed foundation
+## Phase 1: Implemented foundation
 
 This phase is already strongly represented in the repository.
 
 ### Goals achieved
 
 - modular project structure,
-- image preprocessing pipeline,
+- preprocessing pipeline,
 - disease segmentation,
 - severity quantification,
-- dedicated feature extraction,
+- 55-feature extraction,
 - CNN baselines,
-- Random Forest ensemble,
+- six traditional ML baselines,
 - CLI workflows,
 - automated tests,
-- export support.
+- model export support.
 
-## Phase 2: App-facing inference layer
-
-### Goals
-
-- inference service wrapper,
-- result formatting,
-- severity explanation output,
-- confidence-aware user messaging,
-- crop-specific prediction screens.
-
-## Phase 3: Disease linkage engine
+## Phase 2: Clean inference layer
 
 ### Goals
 
-- define root disease ontology for Solanaceae,
-- map leaf symptoms to root disease possibilities,
-- create linkage rules or probability tables,
+- streamline inference workflows,
+- unify evaluation entry points,
+- produce clearer result formatting,
+- improve confidence-aware summaries,
+- prepare reusable app-facing outputs.
+
+## Phase 3: App-facing diagnosis layer
+
+### Goals
+
+- user upload flow,
+- crop-specific prediction screens,
+- severity explanation,
+- visual overlays in the results page,
+- history of past scans.
+
+## Phase 4: Disease linkage engine
+
+### Goals
+
+- define a root-disease ontology for Solanaceae,
+- map leaf symptoms to deeper root-linked possibilities,
+- create rule-based or probabilistic linkage logic,
 - integrate uncertainty handling,
 - support “inspect next” recommendations.
 
-## Phase 4: Multimodal diagnosis
+## Phase 5: Multimodal diagnosis
 
 ### Goals
 
 - support leaf + root image input,
-- support metadata such as watering, drainage, soil conditions, and symptom history,
+- support metadata such as watering, drainage, and symptom history,
 - compare leaf and root evidence jointly,
-- produce stronger diagnostic confidence.
+- improve diagnostic confidence.
 
-## Phase 5: Productization
+## Phase 6: Productization
 
 ### Goals
 
@@ -62,10 +70,10 @@ This phase is already strongly represented in the repository.
 - disease progression tracking,
 - greenhouse dashboards,
 - farmer advisory integration,
-- offline mobile inference.
+- offline inference support.
 
 ## Strategic direction
 
 The roadmap should preserve one core principle:
 
-> The app must remain honest about what is observed directly, what is inferred from patterns, and what still needs confirmation.
+> The app must remain honest about what is observed directly, what is predicted by a model, and what is still only a higher-level inference.
