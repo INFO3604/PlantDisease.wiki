@@ -93,6 +93,4 @@ python scripts/evaluate_cli.py \
 pytest tests/ -v
 ```
 
-## Suggested wiki usage note
 
-If you are publishing this bundle as a GitHub wiki, create each page as its own wiki page and copy the matching markdown into the repo wiki.
