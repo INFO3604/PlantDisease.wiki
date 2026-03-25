@@ -1,71 +1,78 @@
 ## Why preprocessing matters
 
-Preprocessing is central to the Plant App because plant images are rarely clean in real settings. Lighting, background clutter, shadows, and noise can reduce model quality. The project addresses this with a structured preprocessing pipeline before classification.
+Plant images are rarely clean in practice. Background clutter, lighting variation, and shadows can easily confuse a model. Plant App addresses that with a structured preprocessing pipeline that runs before downstream classification and feature extraction.
 
 ## Core purpose
 
-The preprocessing pipeline is designed to:
+The preprocessing layer is designed to:
 
 - isolate the leaf,
-- reduce visual distractions,
-- standardize the image,
-- segment diseased regions,
-- quantify severity,
-- produce cleaner inputs for downstream models.
+- remove background contamination,
+- reduce shadow-related false positives,
+- segment visible disease regions,
+- quantify disease severity,
+- produce standardized inputs for later stages.
 
-## Implemented stages
+## Implemented pipeline stages
 
 ### 1. Background removal
 
-The repository uses **rembg / U2-Net**-based background removal to isolate the leaf and create an RGBA output with a leaf mask.
+The repository uses **rembg / U2-Net** to remove the background and produce an RGBA image whose alpha channel is used to define the leaf mask.
 
 ### 2. Resize and standardization
 
-Images are resized to a controlled resolution so that downstream models receive consistent spatial input.
+Images are resized with **Lanczos-4 interpolation** to a standard **300 × 300** representation while preserving the alpha channel.
 
 ### 3. Shadow removal
 
-HSV-based thresholds are used to identify and correct shadowed regions on the leaf surface.
+The pipeline uses HSV thresholds to detect shadows on the leaf surface. Shadow pixels are identified using low-value and low-saturation conditions and corrected using local neighbourhood statistics within the leaf region.
 
 ### 4. Disease segmentation
 
-HSV colour ranges are used to identify visible diseased regions such as:
+Disease segmentation uses HSV colour ranges to capture visible symptom types such as:
 
 - yellow chlorosis,
 - brown necrosis,
-- darker damaged regions.
+- reddish-brown tones,
+- dark necrotic tissue.
 
-### 5. Severity estimation
+Morphological cleanup is then applied to reduce noise and remove tiny artefacts.
 
-The system estimates severity by comparing diseased pixels against the total leaf region.
+### 5. Severity calculation
+
+Severity is estimated as:
+
+```text
+severity_percent = diseased_pixels / total_leaf_pixels × 100
+```
+
+The pipeline also tracks yellow and brown symptom proportions separately.
 
 ### 6. Normalization
 
-The final image representation is standardized for model consumption.
+Final outputs are standardized for downstream model use.
 
 ## Why this matters for the app
 
-This preprocessing pipeline does more than “clean” an image. It gives the app structured evidence that can later support explainability:
+This preprocessing stage does more than clean the image. It creates structured evidence that can support:
 
-- where the disease is,
-- how much of the leaf is affected,
-- whether the symptom distribution is localized or broad,
-- whether the damage may suggest deeper systemic stress.
+- disease overlays,
+- severity reporting,
+- feature extraction,
+- future explanation logic,
+- later root-linkage reasoning.
 
-## App relevance
+## Outputs that matter downstream
 
-For a root-linked diagnostic app, preprocessing is important because weak image quality can distort symptom interpretation. If the leaf mask is wrong, if shadows are misread as disease, or if colour distortion is left uncorrected, then any attempt to infer a root problem becomes less trustworthy.
+The preprocessing layer can provide:
 
-## Outputs that matter
+- a cleaned leaf image,
+- disease masks,
+- shadow masks,
+- severity percentages,
+- overlay visualizations,
+- symptom pixel statistics.
 
-The preprocessing layer can feed the app with:
+## Why it is especially important for linkage
 
-- cleaned image,
-- disease overlay,
-- severity percentage,
-- yellow and brown pixel statistics,
-- intermediate visualizations for user explanation.
-
-## Practical benefit
-
-This makes the project more explainable than a black-box classifier because the user can potentially see how the app arrived at its result.
+A future root-linked app must be careful about false visual cues. If background clutter or shadows are misread as disease, then any higher-level inference becomes weaker. That makes preprocessing one of the most important trust layers in the entire project.
