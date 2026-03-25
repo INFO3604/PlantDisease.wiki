@@ -58,9 +58,6 @@ A later linkage engine could output:
 - ranked follow-up inspections,
 - uncertainty-aware guidance.
 
-## Important honesty point
-
-The current repository already implements the **leaf-analysis foundation**. The actual **leaf-to-root linkage engine** should still be documented as a planned extension, not as a finished production capability.
 
 ## Why engineered features help linkage
 
