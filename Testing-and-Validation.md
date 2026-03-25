@@ -1,73 +1,71 @@
-
 ## Why validation matters
 
-A plant disease app needs more than a training script. It needs evidence that its components behave consistently and can be trusted during development.
+A plant disease app needs more than a training notebook. It needs evidence that its components behave consistently and predictably while the project is still evolving.
 
 ## Current validation strengths
 
-The repository includes:
+The repository includes automated coverage for:
 
-- preprocessing tests,
-- CNN tests,
-- Random Forest ensemble tests,
-- data split tests,
-- visual pipeline testing.
+- preprocessing,
+- CNN models,
+- Random Forest utilities,
+- traditional classifiers,
+- dataset splitting.
 
 ## What is currently covered
 
 The documented test coverage includes:
 
-- CNN initialization, forward pass, export, and training behavior,
+- CNN initialization, forward pass, export, and training behaviour,
 - Random Forest training, prediction, evaluation, save/load, and feature importance,
-- preprocessing filters and utilities,
+- synthetic checks for all six traditional classifiers,
+- preprocessing filters and utility functions,
 - train/validation/test split validation.
 
 ## Visual pipeline validation
 
-The repository also includes demo-style visual testing so the preprocessing and segmentation stages can be inspected qualitatively rather than only through metrics.
+The repository also supports demo-style visual checking through the single-image processing workflow. This is important because segmentation and overlay quality should be inspected qualitatively, not only through metrics.
 
-## Why this is important for the future app
+## Why this matters for the future app
 
-A root-linked diagnostic app will need even stronger validation than a leaf classifier. Future testing should cover:
+A root-linked diagnostic assistant will need even stronger validation than a leaf classifier. Later versions should add validation for:
 
 - linkage accuracy,
 - uncertainty calibration,
 - false root-link suggestions,
-- crop-family generalization,
-- user-facing explanation quality,
-- robustness to poor image quality.
+- robustness to poor image quality,
+- user understanding of explanations.
 
 ## Recommended future validation layers
 
 ### 1. Technical validation
 
 - image quality checks,
-- segmentation quality,
 - inference latency,
 - export integrity,
-- app API testing.
+- API/integration tests.
 
 ### 2. ML validation
 
-- classification metrics,
-- per-class confusion matrices,
+- per-class metrics,
+- confusion matrices,
 - calibration curves,
 - ablation studies,
 - external validation.
 
-### 3. Diagnostic linkage validation
+### 3. Linkage validation
 
-- expert-reviewed symptom mappings,
-- rule quality testing,
-- probability threshold tuning,
-- multimodal consistency checks.
+- expert-reviewed symptom-to-root mappings,
+- rule quality checks,
+- threshold tuning,
+- consistency across crop classes.
 
 ### 4. UX validation
 
-- whether users understand the output,
-- whether severity explanation is clear,
-- whether guidance leads to better inspection decisions.
+- whether users understand outputs,
+- whether severity explanations are clear,
+- whether inspection guidance is actionable.
 
 ## Principle
 
-The stronger the app’s diagnostic claims become, the stronger its testing and validation must become too.
+As the app’s diagnostic claims become stronger, its validation standards must become stronger too. The project should always earn its conclusions through measurable evidence.
