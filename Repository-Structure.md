@@ -1,8 +1,6 @@
-
-
 ## Overview
 
-The repository is organized as a modular machine learning project. This is important because it keeps preprocessing, feature engineering, training, evaluation, and utility logic separated.
+The repository is organized as a modular machine-learning project. That modularity matters because preprocessing, feature engineering, training, evaluation, and utilities are kept separate.
 
 ## Top-level structure
 
@@ -18,18 +16,26 @@ PlantDisease/
 │   │   └── extract_features.py
 │   ├── models/
 │   │   ├── cnn_baseline.py
+│   │   ├── train_rf.py
+│   │   ├── train_svm.py
+│   │   ├── train_logistic_regression.py
+│   │   ├── train_knn.py
+│   │   ├── train_xgboost.py
+│   │   ├── train_catboost.py
 │   │   ├── rf_ensemble.py
 │   │   ├── evaluate.py
-│   │   └── train.py
+│   │   ├── train.py
+│   │   └── utils.py
 │   └── utils/
 ├── scripts/
 ├── tests/
 ├── data/
+├── models/
+├── exports/
 ├── config.yaml
 ├── requirements.txt
 ├── pyproject.toml
-├── PREPROCESSING_README.md
-└── Methodology_Preprocessing_Pipeline.docx
+└── PREPROCESSING_README.md
 ```
 
 ## Key directories
@@ -42,61 +48,65 @@ Contains the main project source code.
 
 Handles:
 
-- loading,
+- ingestion,
 - splitting,
 - preprocessing-related workflows.
 
 ### `src/plantdisease/data/preprocess/`
 
-Contains the image preprocessing modules, including:
+Contains the image-processing modules used for:
 
 - background removal,
-- denoising,
-- disease segmentation,
 - shadow handling,
-- resizing and standardization.
+- disease segmentation,
+- denoising,
+- grayscale conversion,
+- resize standardization.
 
 ### `src/plantdisease/features/`
 
-Contains the dedicated feature engineering layer.
-
-This is where the repository converts processed leaf imagery and disease masks into structured numeric descriptors that can be used for traditional machine learning and future evidence-based reasoning.
+Contains the feature-engineering layer that converts pipeline outputs into the **55-feature vector** used by the traditional ML branch.
 
 ### `src/plantdisease/models/`
 
-Contains the modeling logic for:
+Contains the model implementations and support code for:
 
 - CNN baselines,
-- Random Forest ensemble classification,
-- evaluation,
-- training support.
+- Random Forest,
+- SVM,
+- Logistic Regression,
+- KNN,
+- XGBoost,
+- CatBoost,
+- evaluation utilities.
 
 ### `scripts/`
 
 Contains command-line scripts for:
 
 - demo preprocessing,
-- creating splits,
+- feature extraction across the dataset,
 - CNN training,
 - Random Forest training,
 - evaluation,
-- inference.
+- split generation,
+- CNN inference workflows.
 
 ### `tests/`
 
-Contains the test suite for preprocessing, CNNs, Random Forest, and data splits.
+Contains the automated test suite for preprocessing, CNN models, traditional classifiers, Random Forest utilities, and split logic.
 
 ### `data/`
 
-Contains raw and processed project data assets, extracted feature files, demo input, and generated outputs.
+Contains raw data, processed artifacts, extracted features, demo input, and demo outputs.
 
-## Why the structure is useful for the app
+## Why this structure is useful
 
-Because the repository is modular, it can evolve into an application more cleanly. A future app layer can call the preprocessing, feature extraction, and model modules without mixing UI logic directly into training scripts.
+Because the repository is modular, it can later support a cleaner app layer without mixing UI logic directly into research and training code.
 
-## Suggested future additions
+## Suggested future additions for the full app
 
-To support the full Plant App, future folders may include:
+A later deployment-oriented version of Plant App may add directories such as:
 
 ```text
 app/
@@ -107,10 +117,10 @@ app/
 └── schemas/
 ```
 
-This would allow the project to separate:
+That would separate:
 
 - research code,
 - deployment code,
 - UI logic,
 - diagnostic reasoning,
-- user outputs.
+- app-facing outputs.
