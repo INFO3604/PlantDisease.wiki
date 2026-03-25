@@ -1,8 +1,6 @@
-# Glossary
-
 ## Chlorosis
 
-Yellowing of plant tissue, often associated with stress, nutrient problems, or disease.
+Yellowing of plant tissue, often associated with stress, nutrient issues, or disease.
 
 ## Necrosis
 
@@ -10,7 +8,7 @@ Death of plant tissue, usually visible as brown or dark damaged regions.
 
 ## Severity
 
-The estimated proportion of the visible plant region that is affected by disease or stress.
+The estimated proportion of the visible leaf region that is affected by disease or stress.
 
 ## Segmentation
 
@@ -22,28 +20,24 @@ A modeling approach where a network pretrained on a large dataset is adapted for
 
 ## CNN
 
-Convolutional Neural Network, a deep learning model commonly used for image analysis.
+Convolutional Neural Network, a deep-learning model commonly used for image analysis.
 
-## Random Forest
+## Traditional ML classifiers
 
-An ensemble machine learning method that combines many decision trees and is well suited to structured feature inputs.
+Structured-data classifiers trained on engineered features. In this project, they include Random Forest, SVM, Logistic Regression, KNN, XGBoost, and CatBoost.
 
 ## Gabor features
 
-Texture descriptors extracted by applying Gabor filters at multiple orientations and frequencies.
+Texture descriptors extracted using Gabor filters to characterize directional and frequency-based visual patterns.
 
 ## CIELAB
 
-A colour space that separates lightness from colour-opponent channels, making it useful for more stable colour analysis.
+A colour space that separates lightness from colour-opponent channels and is useful for describing symptom colour changes.
 
 ## Morphology features
 
-Numeric descriptors of lesion shape and structure, such as area, perimeter, circularity, eccentricity, solidity, and extent.
+Shape-based descriptors of lesions such as area, perimeter, circularity, eccentricity, and solidity.
 
-## Uncertainty threshold
+## Root-linkage reasoning
 
-A confidence cutoff used to prevent overconfident predictions when the model is unsure.
-
-## Root-linkage inference
-
-A future Plant App reasoning step where visible leaf evidence is used to suggest possible root disease conditions or root-zone inspection needs.
+A future diagnostic layer that uses visible leaf evidence to suggest whether deeper root-zone inspection may be warranted.
