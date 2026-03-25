@@ -1,29 +1,27 @@
-
-
 ## Overview
 
-The Plant App architecture can be understood as two connected layers:
+Plant App can be understood as two connected architectural layers:
 
-1. **Current implemented ML pipeline**
-2. **Future application and disease-linkage layer**
+1. the **implemented leaf-analysis pipeline**,
+2. the **future app and linkage layer**.
 
-The first already exists in the repository. The second is the direction that turns the codebase into a full plant diagnosis app.
+The first already exists in the repository. The second is the project’s next major direction.
 
 ## High-level architecture
 
 ```mermaid
 flowchart TD
-    A[User captures leaf image] --> B[Image preprocessing pipeline]
-    B --> C[Disease segmentation and severity estimation]
-    C --> D[Feature path 1: CNN classifier]
-    C --> E[Feature path 2: 55-feature extraction]
-    E --> F[Random Forest ensemble]
+    A[Leaf image] --> B[Preprocessing pipeline]
+    B --> C[Disease masks and severity]
+    C --> D[CNN pathway]
+    C --> E[55-feature extraction]
+    E --> F[Traditional ML pathway]
     D --> G[Leaf disease prediction]
     F --> G
-    G --> H[Confidence-aware result]
+    G --> H[Confidence-aware summary]
     H --> I[Future linkage engine]
-    I --> J[Possible root-disease hypothesis]
-    J --> K[User guidance and next inspection step]
+    I --> J[Possible root-linked guidance]
+    J --> K[User-facing explanation]
 ```
 
 ## Implemented architecture
@@ -33,91 +31,73 @@ flowchart TD
 The repository includes modules for:
 
 - ingestion,
+- dataset splitting,
 - preprocessing,
-- feature extraction,
-- train/validation/test splits.
+- feature generation.
 
 ### 2. Preprocessing layer
 
 This is one of the strongest parts of the current system. It handles:
 
-- background removal,
-- resizing and standardization,
-- shadow correction,
-- disease segmentation,
-- severity quantification.
+- rembg/U2-Net background removal,
+- resize standardization,
+- HSV shadow correction,
+- HSV disease segmentation,
+- severity estimation.
 
 ### 3. Feature engineering layer
 
-The repository now includes an explicit feature engineering stage between segmentation and classical ML prediction.
+The pipeline converts segmented disease evidence into a **55-dimensional feature vector** composed of:
 
-This layer converts visual disease evidence into:
-
-- texture features,
-- colour statistics,
+- Gabor texture features,
+- CIELAB colour statistics,
 - severity ratios,
 - morphology descriptors.
 
 ### 4. Modeling layer
 
-Two backend families are included:
+The repository currently supports two modeling families.
 
-- **CNN models** for deep feature learning
-- **Random Forest ensemble** for engineered-feature classification
+#### CNN family
 
-### 5. Evaluation and testing layer
+- MobileNetV3-Small,
+- MobileNetV3-Large,
+- EfficientNet-B0.
 
-The repository includes evaluation logic, CLI scripts, and test suites for preprocessing, models, and dataset splitting.
+#### Traditional ML family
+
+- Random Forest,
+- SVM,
+- Logistic Regression,
+- KNN,
+- XGBoost,
+- CatBoost.
+
+### 5. CLI and testing layer
+
+The codebase includes scripts for:
+
+- demo preprocessing,
+- feature extraction,
+- CNN training,
+- Random Forest training,
+- model evaluation,
+- test execution.
+
+## Important implementation note
+
+The repository’s classical-ML layer is broader than a single Random Forest path. However, some CLI support is still more specialized than the overall README summary, so the project should be treated as an **evolving but modular research codebase**.
 
 ## Future app architecture
 
-The complete Plant App should include additional layers.
+To become a full product, the project will likely add:
 
-### Root linkage engine
+- an inference service or API layer,
+- a mobile/web UI,
+- result formatting and explanation logic,
+- a root-linkage module,
+- user feedback and retraining loops.
 
-This layer would consume:
+## Why the current architecture is strong
 
-- predicted leaf class,
-- severity score,
-- confidence score,
-- feature evidence,
-- crop identity,
-- optional environmental metadata,
-- optional root imagery.
-
-It would output:
-
-- likely root-origin hypothesis,
-- ranked possibilities,
-- uncertainty level,
-- user inspection prompts.
-
-### User interface layer
-
-A mobile or web app would likely provide:
-
-- image upload,
-- crop selection,
-- results page,
-- explanation panel,
-- severity visualization,
-- suspected root-link indicators,
-- care or inspection guidance.
-
-### Storage and feedback layer
-
-A future deployment version may also need:
-
-- scan history,
-- user feedback capture,
-- retraining dataset curation,
-- error analysis logs,
-- annotation workflow.
-
-## Deployment thinking
-
-The codebase already supports deployment-oriented export features on the CNN side and practical CLI workflows on the feature-engineered side. That means the repository is not just an experiment; it is already structured with deployment in mind.
-
-## Architectural strength
-
-The biggest architectural strength is that the project is modular. That modularity makes it easier to attach the future app layer without rewriting the whole repository.
+The main strength of the repository is modularity. Preprocessing, feature extraction, model training, and evaluation are already separated, which makes it easier to attach a future application layer without rebuilding everything.
