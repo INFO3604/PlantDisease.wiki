@@ -59,7 +59,6 @@ It is important to separate the **implemented code** from the **broader app visi
 | 55-feature extraction | Implemented |
 | CNN baseline | Implemented |
 | Six traditional ML classifiers | Implemented |
-| Root image analysis | Planned |
 | Leaf-to-root linkage engine | Planned |
 | End-user diagnostic app layer | Planned / in progress as project direction |
 
