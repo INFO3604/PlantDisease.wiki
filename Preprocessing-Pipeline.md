@@ -15,6 +15,27 @@ The preprocessing layer is designed to:
 
 ## Implemented pipeline stages
 
+## Pipeline flow diagram
+
+```mermaid
+flowchart TD
+    A[Input leaf image] --> B[Background removal<br/>rembg / U2-Net]
+    B --> C[RGBA output and leaf mask]
+    C --> D[Resize and standardization<br/>300 x 300, Lanczos-4]
+    D --> E[Shadow detection and correction<br/>HSV low-value / low-saturation rules]
+    E --> F[Disease segmentation<br/>yellow chlorosis, brown necrosis, dark lesions]
+    F --> G[Morphological cleanup]
+    G --> H[Severity calculation<br/>diseased pixels / total leaf pixels x 100]
+    H --> I[Normalization]
+    I --> J[Outputs for downstream stages]
+
+    J --> J1[Cleaned leaf image]
+    J --> J2[Disease mask and overlay]
+    J --> J3[Shadow mask]
+    J --> J4[Severity statistics]
+    J --> J5[Feature extraction inputs]
+```
+
 ### 1. Background removal
 
 The repository uses **rembg / U2-Net** to remove the background and produce an RGBA image whose alpha channel is used to define the leaf mask.
