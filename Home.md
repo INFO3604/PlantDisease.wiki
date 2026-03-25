@@ -78,7 +78,7 @@ It is important to separate the **implemented code** from the **broader app visi
 - [[Testing and Validation]]
 - [[Roadmap]]
 - [[Glossary]]
-- [[References and Notes]]
+
 
 ## Recommended reading order
 
