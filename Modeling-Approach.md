@@ -1,113 +1,109 @@
-# Modeling Approach
-
 ## Overview
 
 The current repository uses two major modeling strategies:
 
-- **CNN baselines** for deep learning-based image classification
-- **Random Forest ensemble modeling** for feature-engineered classification
+- **CNN-based image classification**,
+- **traditional ML classification on engineered features**.
 
-This dual approach is useful because it balances representation learning with interpretability and benchmarking.
+This dual approach is valuable because it combines strong image-learning performance with a more interpretable structured-feature pathway.
 
-## CNN baseline
+## CNN pathway
 
-The CNN pathway uses transfer learning with pretrained backbones such as:
+The CNN side of the project uses transfer learning with pretrained backbones such as:
 
 - MobileNetV3-Small,
 - MobileNetV3-Large,
 - EfficientNet-B0.
 
-### Why CNNs matter here
+### Why the CNN path matters
 
-CNNs are well suited for image classification because they learn hierarchical visual features directly from the data. For plant images, this means they can learn patterns related to:
+CNNs are good at learning hierarchical visual features directly from images. In this project, that helps the system capture:
 
-- texture,
-- lesion shapes,
+- lesion texture,
 - colour transitions,
-- regional damage,
-- structural visual cues.
+- disease shape patterns,
+- broader visual context.
 
-### Project strengths in the CNN design
+### Practical strengths of the CNN implementation
 
 The repository’s CNN approach includes:
 
-- transfer learning,
+- pretrained ImageNet backbones,
 - a custom classifier head,
-- top-k predictions,
-- uncertainty thresholding,
-- TorchScript export,
-- ONNX export,
-- checkpoint support.
+- configurable augmentation,
+- scheduler options,
+- checkpointing,
+- TorchScript and ONNX export.
 
-These features make the CNN models more practical for real application use.
+## Traditional ML pathway
 
-## Random Forest ensemble
+The classical-ML side of the project is broader than a single baseline. The repository documents **six traditional classifiers** trained on the 55-feature vector:
 
-The classical ML pathway now uses a **Random Forest ensemble** rather than XGBoost.
+- Random Forest,
+- SVM,
+- Logistic Regression,
+- KNN,
+- XGBoost,
+- CatBoost.
 
-This model learns from the project’s engineered **55-feature vector**, which combines:
+## Why this matters
 
-- Gabor texture measurements,
-- CIELAB colour statistics,
-- severity ratios,
-- lesion morphology features.
+This is important because it gives the project:
 
-### Why Random Forest matters here
+- benchmark diversity,
+- better comparison between model families,
+- more interpretable experiments,
+- feature-importance opportunities,
+- a stronger basis for future explainable outputs.
 
-This backend is valuable because it:
+## Current documented performance story
 
-- provides a strong non-deep-learning comparison,
-- works naturally with structured feature vectors,
-- supports interpretable feature importance,
-- trains quickly,
-- gives the project a more explainable baseline.
+The README presents the CNN as the strongest overall path and identifies **XGBoost** as the best documented traditional baseline. That means the traditional-ML branch should be described as a **six-model comparison framework**, not only as a Random Forest pipeline.
 
-### Why feature-engineered modeling is important
+## Role of Random Forest
 
-A feature-engineered model is especially useful in this project because the final app is expected to move beyond plain classification. Structured features are easier to connect to:
+Random Forest still matters in the project because:
 
-- disease explanations,
+- it has a dedicated training CLI,
+- it works naturally with the 55-feature vector,
+- it supports interpretable feature importance,
+- it gives a practical structured-feature baseline.
+
+## Why engineered features are useful
+
+A feature-based pathway is particularly valuable for Plant App because the final system is expected to move beyond pure classification. Structured features are easier to connect to:
+
 - expert heuristics,
-- leaf-to-root linkage rules,
-- future diagnostic evidence summaries.
+- disease explanations,
+- rule-based reasoning,
+- future leaf-to-root linkage logic.
 
-## Why both backends are useful
+## Why both backends should be kept
 
-A serious project benefits from more than one modeling route. Using both CNN and Random Forest supports:
+A serious diagnosis project benefits from more than one modeling route. The CNN path gives strong representation learning, while the traditional path provides:
 
-- benchmarking,
-- error comparison,
-- robustness analysis,
-- design justification,
-- future ensemble thinking.
+- interpretability,
+- comparison,
+- faster debugging,
+- feature-level inspection.
 
 ## Role in the future app
 
-In the completed Plant App, the classifier output should not be the final answer. Instead, model outputs should feed a diagnostic reasoning layer that combines:
+In the completed Plant App, the model output should not be the final answer. It should feed a higher diagnostic layer that combines:
 
-- disease class,
+- predicted class,
 - confidence,
 - severity,
 - feature evidence,
 - crop context,
-- root-linkage rules or probabilities.
-
-## Future model expansion
-
-The project could later expand to:
-
-- multitask learning,
-- multimodal models using leaf and root images,
-- hierarchical classifiers,
-- symptom explanation models,
-- temporal monitoring across repeated scans.
+- later root-linkage rules or probabilities.
 
 ## Design principle
 
-The modeling approach should remain scientifically honest:
+The modeling layer should always remain scientifically honest:
 
-- classification outputs are evidence,
+- classification is evidence,
 - severity is evidence,
-- extracted features are evidence,
-- linkage is an inference layer,
-- the app should expose uncertainty rather than overclaim certainty.
+- engineered features are evidence,
+- linkage is a later inference layer,
+- uncertainty should be exposed rather than hidden.
