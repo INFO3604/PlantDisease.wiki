@@ -1,92 +1,76 @@
-
-
 ## Main idea
 
-The defining idea behind the Plant App is the linkage between **leaf symptoms** and **root disease conditions**.
-
-In many real cases, a grower notices the leaf first. The leaf may show:
-
-- chlorosis,
-- necrosis,
-- spot development,
-- curl or wilt,
-- reduced vigor,
-- uneven coloration, or
-- generalized stress.
-
-However, the actual cause may exist in the roots, the vascular system, the soil environment, or a combination of these.
+The defining idea behind Plant App is the relationship between **visible leaf symptoms** and **possible deeper plant problems**, including conditions that may originate in the roots or root zone.
 
 ## What linkage means in this project
 
-In this project, “linkage” does **not** mean the app will invent unseen root disease labels without evidence. It means the app is designed to infer structured possibilities from the leaf and guide the user toward deeper inspection.
+In this project, “linkage” does **not** mean the system should guess unseen root diseases with false certainty. It means the app is being designed to use leaf evidence as a structured signal that can help guide deeper inspection.
 
-The linkage layer is expected to answer questions like:
+A future linkage layer should help answer questions such as:
 
-- Does this leaf symptom pattern match stress signatures often associated with root disease?
-- Is the pattern more likely foliar-only, systemic, or root-originating?
-- What root conditions should the user inspect next?
-- How certain is the system about that connection?
+- Does this leaf pattern look local or systemic?
+- Could the visible symptoms be consistent with root-zone stress?
+- What should the user inspect next?
+- How confident is the system in that suggestion?
 
-## Diagnostic reasoning layers
+## Why linkage matters
 
-The future linkage system can be designed in layers.
+In practice, the leaf is often the first place the grower notices something wrong. The leaf may show:
 
-### Layer 1: visible leaf evidence
+- chlorosis,
+- necrosis,
+- spotting,
+- reduced vigor,
+- generalized stress,
+- spread patterns that suggest a deeper issue.
 
-This includes:
+The app’s long-term value is in turning that visible evidence into a more useful diagnostic workflow.
 
-- segmented disease areas,
-- colour changes,
-- lesion distribution,
+## Three-layer reasoning model
+
+### Layer 1: direct visual evidence
+
+This includes what the current repository already measures:
+
+- disease masks,
+- yellow and brown symptom regions,
 - severity percentage,
-- class probabilities, and
-- confidence thresholds.
+- class probabilities,
+- engineered feature values.
 
 ### Layer 2: contextual interpretation
 
-This includes:
+A future app can add:
 
 - crop type,
-- symptom spread,
-- possible environmental metadata,
+- symptom spread history,
+- watering/drainage notes,
 - recurrence pattern,
-- disease history, and
-- user-supplied notes.
+- user observations.
 
-### Layer 3: root-disease hypothesis generation
+### Layer 3: root-linked hypothesis generation
 
-This layer would produce outputs such as:
+A later linkage engine could output:
 
-- likely root stress,
-- possible root rot or damage,
-- probable vascular involvement,
-- inspect soil moisture/drainage,
-- inspect root discoloration,
-- inspect root texture and decay,
-- collect root image for confirmation.
-
-## Example of the logic
-
-A simplified reasoning chain could look like this:
-
-1. The leaf image is preprocessed.
-2. Diseased regions are segmented.
-3. Severity is estimated.
-4. The classifier predicts a likely leaf disease or stress class.
-5. A linkage module checks whether that visible pattern is commonly associated with root-related causes.
-6. The app returns both a classification result and a structured inspection recommendation.
+- likely foliar-only issue,
+- possible systemic stress,
+- possible root-origin issue,
+- ranked follow-up inspections,
+- uncertainty-aware guidance.
 
 ## Important honesty point
 
-The current repository already implements the image-processing and classification foundation. The actual **root-linkage reasoning engine** should be treated as the **next-stage system design**, not as a finished production capability.
+The current repository already implements the **leaf-analysis foundation**. The actual **leaf-to-root linkage engine** should still be documented as a planned extension, not as a finished production capability.
 
-## Future linkage strategies
+## Why engineered features help linkage
 
-The project can evolve toward several linkage methods:
+The 55-feature vector gives the project a strong basis for future linkage work because structured features are easier to connect to:
 
-- **Rule-based linkage**: handcrafted symptom-to-root mappings
-- **Probabilistic linkage**: weighted associations with uncertainty
-- **Multimodal linkage**: leaf image + root image + metadata
-- **Hierarchical classification**: foliar class first, root-origin hypothesis second
-- **Graph-based disease ontology**: symptom nodes linked to disease and organ-level effects
+- plant pathology reasoning,
+- expert heuristics,
+- rules about symptom spread,
+- explainable diagnostic summaries.
 
+## Strategic value
+
+This page captures what makes Plant App more ambitious than a standard leaf classifier. The goal is not only to say what a leaf looks like. The goal is to use that evidence to support more intelligent **whole-plant inspection decisions**.
