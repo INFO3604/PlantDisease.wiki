@@ -1,68 +1,55 @@
-# Solanaceae Focus
-
 ## Why the project is centered on Solanaceae
 
-The Plant App is deliberately focused on the **Solanaceae family** instead of trying to diagnose every crop type at once. This makes the problem more biologically coherent and more practical for a research-driven machine learning system.
+Plant App is deliberately centered on the **Solanaceae family** because a narrow crop domain gives the project stronger biological coherence and cleaner machine-learning boundaries.
 
-## Why a narrow crop family helps
+## Current implemented crop scope
 
-A plant disease app becomes stronger when the domain is controlled. Restricting the app to one crop family helps with:
+The current repository is built around Solanaceae crops represented directly in the codebase and dataset:
 
-- more consistent visual symptoms,
-- more meaningful class definitions,
-- less cross-family noise in training data,
-- easier expert interpretation,
-- more targeted disease linkage rules, and
-- better future recommendations.
-
-## Relevant crops
-
-A Solanaceae-focused app can naturally extend across crops such as:
-
-- tomato,
-- potato,
 - pepper,
-- eggplant, and
-- other closely related nightshade crops.
+- potato,
+- tomato.
 
-The current repository is based on tomato leaf disease work, but the project direction is broader and intended to support the family-level concept.
+This is the scope that should be documented as implemented today.
 
-## Why this family is useful for disease linkage
+## Why this narrower scope helps
 
-Solanaceae crops are a good target for this project because they often show strong and visually interpretable leaf symptoms while also being vulnerable to root-zone, vascular, and systemic problems. That makes them suitable for a system that tries to bridge:
+Restricting the domain improves:
 
-- visible leaf expression,
-- disease severity,
-- internal plant stress, and
-- likely root-related causes.
+- label consistency,
+- symptom interpretation,
+- preprocessing stability,
+- class design,
+- model evaluation,
+- future expert review.
 
-## Modeling advantage
+## Why Solanaceae is a good family for linkage reasoning
 
-A narrowly defined crop family can improve:
+Solanaceae crops are useful for this project because visible leaf symptoms often coexist with deeper plant-health issues involving:
 
-- class balance strategy,
-- preprocessing consistency,
-- threshold tuning,
-- disease ontology design,
-- training reproducibility, and
-- future field validation.
+- systemic stress,
+- vascular disturbance,
+- root-zone problems,
+- broader disease progression.
 
-## Design implication for the app
+That makes the family well suited for a project that wants to move from **surface symptom recognition** toward **deeper diagnostic guidance**.
 
-Everything in the app should be tailored to Solanaceae biology:
+## App design implications
 
-- training labels,
+A Solanaceae focus means the app should keep its terminology and outputs aligned with this crop family, including:
+
+- class labels,
 - symptom descriptions,
-- leaf pattern interpretation,
-- root-disease linkage rules,
-- user prompts,
-- explanation text, and
-- roadmap planning.
+- disease explanations,
+- future root-linkage rules,
+- follow-up inspection guidance.
 
-## Practical benefit
+## Realistic product positioning
 
-Instead of saying “this works for all plants,” the Plant App can become much more credible by saying:
+A strong statement for this project is not “this diagnoses all plants.” A stronger and more defensible statement is:
 
-> This app is purpose-built for Solanaceae crops and is designed to understand how leaf symptoms may relate to root disease in this family.
+> Plant App is a Solanaceae-focused disease analysis system that currently classifies visible leaf disease and is being extended toward root-linked reasoning.
 
-That is a stronger and more realistic product position.
+## Future family expansion
+
+The broader Solanaceae family concept still matters. The app can later grow to support additional related crops, but the repository should remain honest about its present implementation scope.
