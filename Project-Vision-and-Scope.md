@@ -1,95 +1,95 @@
+# Project Vision and Scope
+
 ## Vision
 
-The vision of the Plant App is to create a practical, explainable, and scalable disease detection platform for **Solanaceae crops** that can infer plant health from visible symptoms and eventually connect **leaf-level evidence** to **likely root-level disease states**.
-
-The final product is intended to support:
-
-- early disease awareness,
-- more informed field inspection,
-- student and research use,
-- greenhouse or small-farm monitoring,
-- mobile-assisted diagnosis, and
-- structured disease severity reporting.
+The vision of Plant App is to create a practical, explainable, and expandable disease-detection platform for **Solanaceae crops** that starts from visible **leaf evidence** and evolves toward stronger **whole-plant reasoning**, including possible links between leaf symptoms and root-zone disease.
 
 ## Big idea
 
-Many plant diagnosis tools stop at image classification. This project goes further by asking a more useful agricultural question:
+The app is built around a simple but useful question:
 
-> Can visible symptoms on the leaf help us identify diseases or stress conditions that originate in the roots or root zone?
+> Can visible leaf symptoms be used not only to classify disease, but also to guide the user toward deeper inspection of possible root-related causes?
 
-That question shapes the app’s direction.
-
-## What the app is solving
-
-Traditional diagnosis often depends on expert inspection, repeated observation, or destructive checking of the roots. This is slow, sometimes expensive, and not always feasible for non-experts. The Plant App aims to reduce that gap by using machine learning and symptom linkage logic.
+That question is what separates Plant App from a basic image classifier.
 
 ## Scope of the current repository
 
-The current repository covers the computational foundation needed for the app:
+The current codebase already covers the main technical foundation required for that vision:
 
-- leaf image preprocessing,
-- disease region segmentation,
-- disease severity quantification,
-- CNN classification baselines,
-- Random Forest ensemble classification,
-- feature extraction,
-- train/validation/test splitting,
-- evaluation scripts, and
-- test coverage for core components.
+- preprocessing and leaf isolation,
+- HSV-based disease segmentation,
+- severity quantification,
+- CNN-based classification,
+- engineered feature extraction,
+- six traditional ML classifiers,
+- command-line training and evaluation workflows,
+- test coverage for core modules.
+
+## Current crop scope
+
+The implemented repository is currently aligned around the Solanaceae subset represented in the code and dataset:
+
+- pepper,
+- potato,
+- tomato.
+
+The broader family framing remains important for the app concept, but the current implementation should be described honestly as a **pepper-potato-tomato Solanaceae pipeline**.
 
 ## Scope of the full Plant App concept
 
-The full application scope includes both the **implemented system** and the **planned diagnostic extension**.
+The complete app concept includes both the current system and its future diagnostic extensions.
 
 ### Implemented foundation
 
-- Plant image ingestion
-- Background removal
-- Shadow correction
-- Disease colour segmentation
-- Severity percentage estimation
-- Leaf disease classification
-- Feature-based evidence generation
-- Model evaluation and testing
+- plant image ingestion,
+- leaf/background separation,
+- shadow correction,
+- disease-mask generation,
+- severity estimation,
+- CNN inference,
+- feature-based ML inference,
+- testing and reproducible workflows.
 
 ### Planned extension
 
-- Root disease ontology for Solanaceae crops
-- Cross-symptom mapping between leaves and roots
-- Probabilistic linkage engine
-- Multi-image diagnosis using leaf + root inputs
-- User-facing mobile or web interface
-- Actionable recommendations and inspection prompts
+- root-disease ontology for Solanaceae,
+- symptom-to-root linkage logic,
+- optional root image input,
+- richer diagnostic explanations,
+- crop-aware user guidance,
+- mobile/web product layer.
 
-## In-scope crop family
+## In-scope outputs
 
-The project is limited to the **Solanaceae family**, which gives the app a focused agricultural domain and reduces unnecessary class confusion. This narrower scope supports stronger data consistency, clearer symptom mapping, and more meaningful disease reasoning.
-
-## In-scope technical outputs
-
-The project is designed to generate:
+The project is intended to produce:
 
 - disease class predictions,
-- severity estimates,
-- confidence-aware outputs,
-- interpretable preprocessing results,
+- severity percentages,
+- interpretable visual overlays,
 - engineered feature evidence,
-- future root-disease likelihood suggestions,
-- exportable models, and
-- reproducible pipelines for experimentation.
+- confidence-aware diagnostic summaries,
+- later-stage linkage guidance for follow-up inspection.
 
 ## Out of scope for now
 
-The current system does **not** yet claim to fully diagnose root disease directly from confirmed root imagery in production. It also does not yet provide a medically precise agronomic recommendation engine. Those are future stages of the project.
+The current repository does **not** yet implement a complete production root-disease engine. It also does **not** yet prove root disease directly from confirmed root imagery. That part is still a future application layer.
 
 ## Success criteria
 
 A successful Plant App should eventually:
 
-1. detect visible leaf disease reliably,
-2. estimate damage severity clearly,
-3. connect symptoms to possible root causes when appropriate,
-4. remain understandable to non-experts,
-5. scale to deployment formats such as TorchScript or ONNX,
-6. be testable and reproducible, and
-7. remain focused on the biology and disease patterns of Solanaceae crops.
+1. classify visible Solanaceae leaf disease reliably,
+2. estimate severity clearly,
+3. generate interpretable evidence,
+4. guide users toward likely next inspection steps,
+5. stay honest about uncertainty,
+6. scale into deployable app workflows.
+
+## Guiding principle
+
+The project should always distinguish between:
+
+- what is **observed** in the image,
+- what is **measured** by the pipeline,
+- what is **predicted** by a model,
+- what is **inferred** about deeper plant conditions.
