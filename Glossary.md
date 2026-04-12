@@ -1,3 +1,5 @@
+# Glossary
+
 ## Chlorosis
 
 Yellowing of plant tissue, often associated with stress, nutrient issues, or disease.
