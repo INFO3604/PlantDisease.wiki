@@ -1,60 +1,55 @@
+# Repository Structure
+
 ## Overview
 
-The repository is organized as a modular machine-learning project. That modularity matters because preprocessing, feature engineering, training, evaluation, and utilities are kept separate.
+The updated repository is now better described as a **hybrid ML + application codebase**.
+
+It contains:
+
+- core ML source code,
+- training and evaluation scripts,
+- exported model artifacts,
+- a Streamlit web app,
+- tests and acceptance scripts.
 
 ## Top-level structure
 
 ```text
 PlantDisease/
-├── src/plantdisease/
-│   ├── config.py
-│   ├── data/
-│   │   ├── ingestion.py
-│   │   ├── splits.py
-│   │   └── preprocess/
-│   ├── features/
-│   │   └── extract_features.py
-│   ├── models/
-│   │   ├── cnn_baseline.py
-│   │   ├── train_rf.py
-│   │   ├── train_svm.py
-│   │   ├── train_logistic_regression.py
-│   │   ├── train_knn.py
-│   │   ├── train_xgboost.py
-│   │   ├── train_catboost.py
-│   │   ├── rf_ensemble.py
-│   │   ├── evaluate.py
-│   │   ├── train.py
-│   │   └── utils.py
-│   └── utils/
-├── scripts/
-├── tests/
+├── .devcontainer/
+├── .streamlit/
 ├── data/
-├── models/
 ├── exports/
+├── models/
+├── scripts/
+├── src/plantdisease/
+├── tests/
+├── webapp/
+├── PREPROCESSING_README.md
+├── README.md
+├── analyze_features.py
+├── check_features.py
 ├── config.yaml
-├── requirements.txt
 ├── pyproject.toml
-└── PREPROCESSING_README.md
+├── requirements.txt
+├── run_tests_table.py
+├── test_acceptance_criteria.py
+└── validate_acceptance_criteria.py
 ```
 
-## Key directories
+## Core source layer
 
 ### `src/plantdisease/`
 
-Contains the main project source code.
+This is the main ML and preprocessing package.
 
-### `src/plantdisease/data/`
+#### `src/plantdisease/data/`
 
-Handles:
+Contains ingestion, splitting, and preprocessing modules.
 
-- ingestion,
-- splitting,
-- preprocessing-related workflows.
+#### `src/plantdisease/data/preprocess/`
 
-### `src/plantdisease/data/preprocess/`
-
-Contains the image-processing modules used for:
+Contains the preprocessing implementation for:
 
 - background removal,
 - shadow handling,
@@ -63,13 +58,13 @@ Contains the image-processing modules used for:
 - grayscale conversion,
 - resize standardization.
 
-### `src/plantdisease/features/`
+#### `src/plantdisease/features/`
 
-Contains the feature-engineering layer that converts pipeline outputs into the **55-feature vector** used by the traditional ML branch.
+Contains `extract_features.py`, which builds the **109-feature vector** used by the traditional ML branch and the current web app.
 
-### `src/plantdisease/models/`
+#### `src/plantdisease/models/`
 
-Contains the model implementations and support code for:
+Contains the model implementations and utilities for:
 
 - CNN baselines,
 - Random Forest,
@@ -78,49 +73,75 @@ Contains the model implementations and support code for:
 - KNN,
 - XGBoost,
 - CatBoost,
-- evaluation utilities.
+- evaluation helpers.
+
+## Script layer
 
 ### `scripts/`
 
-Contains command-line scripts for:
+The updated script layer includes:
 
-- demo preprocessing,
-- feature extraction across the dataset,
+- preprocessing demos,
+- dataset-wide feature extraction,
+- classifier comparison,
 - CNN training,
 - Random Forest training,
-- evaluation,
+- evaluation utilities,
 - split generation,
-- CNN inference workflows.
+- inference utilities.
+
+A particularly important addition is `evaluate_all_classifiers.py`, which trains and compares all six traditional classifiers and exports their artifacts.
+
+## Artifact layer
+
+### `models/`
+
+Stores model checkpoints and exported artifacts.
+
+### `models/exports/`
+
+This folder is especially important for the app because it stores files such as:
+
+- exported classifier pickles,
+- class names,
+- feature column order.
+
+## Application layer
+
+### `webapp/`
+
+This is the user-facing application layer.
+
+It contains:
+
+- the Streamlit entry page,
+- diagnosis page,
+- glossary and references pages,
+- static branding assets.
+
+## Validation layer
 
 ### `tests/`
 
-Contains the automated test suite for preprocessing, CNN models, traditional classifiers, Random Forest utilities, and split logic.
+Contains the main test suite.
 
-### `data/`
+### Acceptance scripts
 
-Contains raw data, processed artifacts, extracted features, demo input, and demo outputs.
+The repo also includes standalone validation helpers such as:
 
-## Why this structure is useful
+- `test_acceptance_criteria.py`,
+- `validate_acceptance_criteria.py`,
+- `run_tests_table.py`.
 
-Because the repository is modular, it can later support a cleaner app layer without mixing UI logic directly into research and training code.
+These strengthen the repo’s documentation and delivery quality.
 
-## Suggested future additions for the full app
+## Why this structure matters
 
-A later deployment-oriented version of Plant App may add directories such as:
+The updated structure shows that the project is no longer only about experiments. It now supports a full path from:
 
-```text
-app/
-├── api/
-├── ui/
-├── inference/
-├── linkage/
-└── schemas/
-```
-
-That would separate:
-
-- research code,
-- deployment code,
-- UI logic,
-- diagnostic reasoning,
-- app-facing outputs.
+1. raw image,
+2. preprocessing,
+3. feature generation,
+4. model comparison,
+5. artifact export,
+6. app-based inference.
