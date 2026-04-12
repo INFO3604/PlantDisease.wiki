@@ -1,109 +1,140 @@
+# Feature Extraction
 
 ## Overview
 
-Feature extraction is now a central part of the Plant App pipeline.
+Feature extraction is now one of the most important parts of the repository.
 
-Instead of relying only on end-to-end deep learning, the repository also builds a structured **55-feature vector** from each processed image. This turns segmented disease regions into measurable descriptors that can be used for classical machine learning, interpretation, debugging, and future diagnostic reasoning.
+The updated codebase extracts a **109-dimensional feature vector** from each preprocessed leaf image. This feature set supports all six traditional ML classifiers and also gives the app a much stronger explainability story.
 
 ## Why feature extraction matters
 
-Feature extraction is important because it gives the system a more explicit description of disease expression. Rather than only learning patterns implicitly, the app can measure:
+Feature extraction turns visible leaf symptoms into structured evidence.
 
-- lesion texture,
-- lesion colour distribution,
-- disease coverage ratios,
-- lesion count and size,
-- overall shape and spread of diseased regions.
+Instead of relying only on hidden neural-network representations, the project explicitly measures:
 
-This is especially valuable for a future root-linkage system, because interpretable features are easier to connect to expert rules and biological hypotheses.
+- disease-region texture,
+- whole-leaf texture,
+- disease-region colour,
+- whole-leaf colour,
+- severity proportions,
+- lesion geometry.
 
-## The 55-feature vector
+That makes the system easier to debug, compare, and explain.
 
-The current repository organizes the feature vector into four groups.
+## Feature groups
 
-### 1. Gabor texture features
+## 1. Disease-region Gabor texture
 
-These features measure the textural response of diseased tissue using a bank of Gabor filters with multiple orientations and frequencies.
+The first texture block is computed on the **disease mask region**.
 
-They help describe patterns such as:
+These features help quantify:
 
-- roughness,
-- streaking,
-- directional texture,
-- lesion surface variation.
+- surface roughness,
+- local structure,
+- texture directionality,
+- lesion consistency and fragmentation.
 
-### 2. CIELAB colour features
+## 2. Leaf-region Gabor texture
 
-These features summarize disease-region colour in **L\***, **a\***, and **b\*** channels using means and standard deviations.
+The updated extractor also computes Gabor texture features across the **entire leaf region**, not just the lesions.
 
-This is useful because disease progression often changes colour in meaningful ways, such as:
+This is useful because some disease classes are not distinguished only by lesion texture. Whole-leaf texture can also help separate healthy from diseased plants and improve crop-level discrimination.
 
-- yellow chlorosis,
-- brown necrosis,
-- darker damaged tissue,
-- broader brightness shifts.
+## 3. Disease-region colour statistics
 
-### 3. Severity ratios
+The extractor computes disease-region statistics in **CIELAB and HSV**.
 
-These ratios quantify how much of the leaf is affected by visible symptoms.
+This helps the model represent:
 
-The current feature set includes ratios for:
+- chlorosis,
+- necrosis,
+- dark lesion intensity,
+- saturation and hue shifts,
+- brightness variation across damaged tissue.
 
-- overall disease,
-- yellow regions,
-- brown regions.
+## 4. Leaf-region colour statistics
 
-These help bridge segmentation output and model input.
+Whole-leaf colour statistics are also computed.
 
-### 4. Morphological lesion features
+This adds broader context such as:
 
-These features describe the structure of diseased regions using connected components and shape statistics.
+- overall leaf greenness,
+- diffuse yellowing,
+- brightness imbalance,
+- systemic colour change beyond clearly segmented lesions.
 
-They include ideas such as:
+## 5. Severity ratios
+
+The ratio block quantifies:
+
+- total disease ratio,
+- yellow symptom ratio,
+- brown symptom ratio.
+
+These provide a compact measure of disease burden and symptom composition.
+
+## 6. Morphology features
+
+Morphological features are computed from connected components in the disease mask.
+
+They describe:
 
 - lesion count,
 - total disease area,
 - average lesion area,
+- maximum lesion area,
 - perimeter,
 - circularity,
 - eccentricity,
 - solidity,
 - extent.
 
-These measurements help capture whether lesions are sparse, merged, circular, elongated, compact, or irregular.
-
-## Where features come from in the pipeline
-
-The feature extraction layer sits after preprocessing and segmentation.
+## Full 109-feature breakdown
 
 ```mermaid
-flowchart LR
-    A[Leaf image] --> B[Preprocessing pipeline]
-    B --> C[Leaf mask + disease masks]
-    C --> D[55-feature extraction]
-    D --> E[Random Forest ensemble]
-    D --> F[Feature inspection and analysis]
+flowchart TD
+    A[Preprocessed leaf image] --> B[Leaf mask]
+    A --> C[Disease mask]
+    C --> D[Disease Gabor texture]
+    B --> E[Leaf Gabor texture]
+    C --> F[Disease CIELAB and HSV stats]
+    B --> G[Leaf CIELAB and HSV stats]
+    C --> H[Severity ratios]
+    C --> I[Morphology descriptors]
+    D --> J[109-feature vector]
+    E --> J
+    F --> J
+    G --> J
+    H --> J
+    I --> J
 ```
 
-## Why this strengthens the app
+## Feature extraction workflow
 
-The feature-extraction layer gives the project several advantages:
+The repository includes a dataset-wide extraction script that writes features into `data/processed/features.csv`.
 
-- a strong non-CNN baseline,
-- improved interpretability,
-- easier ablation and debugging,
-- reusable inputs for future linkage rules,
-- a path toward explainable outputs in the final app.
+That file becomes the standard table for:
 
-## Role in the future root-linkage system
+- traditional model training,
+- classifier comparison,
+- feature-importance analysis,
+- export workflows.
 
-In the long-term app, these features can support more than classification. They can become evidence for diagnostic reasoning such as:
+## Why this matters for the app
 
-- whether lesions are diffuse or concentrated,
-- whether chlorosis dominates over necrosis,
-- whether the damage pattern looks consistent with systemic stress,
-- whether the user should inspect roots, drainage, or vascular symptoms next.
+Because the app is currently tied to exported classical model artifacts, feature extraction is not just a research convenience. It is a **deployment dependency**.
+
+The deployed diagnostic page depends on the feature pipeline to produce the same ordered columns expected by the saved model.
+
+## Role in future linkage work
+
+This feature layer can later support higher-level reasoning such as:
+
+- whether symptoms appear localized or diffuse,
+- whether discoloration dominates over tissue collapse,
+- whether the pattern looks foliar-only or more systemic,
+- whether the user should inspect drainage, roots, or nutrient stress next.
 
 ## Design principle
 
-Feature extraction in this project should be treated as **structured evidence generation**. It does not replace biological diagnosis, but it gives the app measurable visual signals that can support more careful and explainable disease reasoning.
+Feature extraction in Plant App should be treated as **structured symptom evidence generation**. It is one of the main reasons the project can move toward explainable diagnosis rather than black-box classification alone.
