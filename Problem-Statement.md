@@ -1,3 +1,5 @@
+# Problem Statement
+
 ## Core problem
 
 Plant diseases are often detected too late or interpreted too narrowly. In many real cases, the grower first notices a problem on the **leaf**, but the true source of the stress may involve the **roots, vascular system, or surrounding root zone**.
