@@ -1,15 +1,19 @@
+# Modeling Approach
+
 ## Overview
 
-The current repository uses two major modeling strategies:
+The repository uses a **dual modeling strategy**:
 
 - **CNN-based image classification**,
 - **traditional ML classification on engineered features**.
 
-This dual approach is valuable because it combines strong image-learning performance with a more interpretable structured-feature pathway.
+The updated codebase now makes the traditional branch more prominent because it is tightly connected to exported artifacts and the current web application.
 
-## CNN pathway
+## 1. CNN pathway
 
-The CNN side of the project uses transfer learning with pretrained backbones such as:
+The CNN branch provides a strong deep-learning baseline.
+
+### Supported backbones
 
 - MobileNetV3-Small,
 - MobileNetV3-Large,
@@ -17,27 +21,18 @@ The CNN side of the project uses transfer learning with pretrained backbones suc
 
 ### Why the CNN path matters
 
-CNNs are good at learning hierarchical visual features directly from images. In this project, that helps the system capture:
+This branch is valuable because it:
 
-- lesion texture,
-- colour transitions,
-- disease shape patterns,
-- broader visual context.
+- learns directly from image data,
+- supports transfer learning,
+- provides very strong classification performance,
+- can be exported for deployment.
 
-### Practical strengths of the CNN implementation
+The CNN pathway remains an important benchmark and future deployment option.
 
-The repository’s CNN approach includes:
+## 2. Traditional ML pathway
 
-- pretrained ImageNet backbones,
-- a custom classifier head,
-- configurable augmentation,
-- scheduler options,
-- checkpointing,
-- TorchScript and ONNX export.
-
-## Traditional ML pathway
-
-The classical-ML side of the project is broader than a single baseline. The repository documents **six traditional classifiers** trained on the 55-feature vector:
+The repository currently supports six classical classifiers:
 
 - Random Forest,
 - SVM,
@@ -46,64 +41,80 @@ The classical-ML side of the project is broader than a single baseline. The repo
 - XGBoost,
 - CatBoost.
 
-## Why this matters
+All six operate on the **109-feature vector** extracted from the preprocessing output.
 
-This is important because it gives the project:
+## 3. Why the traditional branch matters so much now
 
-- benchmark diversity,
-- better comparison between model families,
-- more interpretable experiments,
-- feature-importance opportunities,
-- a stronger basis for future explainable outputs.
+The updated repo includes an evaluation/export workflow that trains all six traditional models, compares their accuracy, and saves the trained artifacts into `models/exports/`.
 
-## Current documented performance story
+That means the classical branch is no longer just experimental. It is directly tied to deployment.
 
-The README presents the CNN as the strongest overall path and identifies **XGBoost** as the best documented traditional baseline. That means the traditional-ML branch should be described as a **six-model comparison framework**, not only as a Random Forest pipeline.
+## 4. Current deployment choice in the app
 
-## Role of Random Forest
+The current SolanaSense diagnosis page loads an exported **SVM model artifact**.
 
-Random Forest still matters in the project because:
+That means the present web application is best described as:
 
-- it has a dedicated training CLI,
-- it works naturally with the 55-feature vector,
-- it supports interpretable feature importance,
-- it gives a practical structured-feature baseline.
+- **leaf-image preprocessing**,
+- **109-feature extraction**,
+- **SVM inference**,
+- **knowledge-layer explanation and recommendation rendering**.
 
-## Why engineered features are useful
+This is an important update from the earlier wiki versions, which framed the repo mainly around Random Forest and did not document the app-facing SVM deployment clearly.
 
-A feature-based pathway is particularly valuable for Plant App because the final system is expected to move beyond pure classification. Structured features are easier to connect to:
+## 5. Why SVM makes sense here
 
-- expert heuristics,
-- disease explanations,
-- rule-based reasoning,
-- future leaf-to-root linkage logic.
+An SVM on structured handcrafted features can be a good deployment choice because it offers:
 
-## Why both backends should be kept
+- stable performance on smaller structured datasets,
+- fast inference,
+- lower deployment overhead than some heavier models,
+- strong compatibility with feature-based explanation workflows.
 
-A serious diagnosis project benefits from more than one modeling route. The CNN path gives strong representation learning, while the traditional path provides:
+## 6. Model comparison logic
 
-- interpretability,
-- comparison,
-- faster debugging,
-- feature-level inspection.
+The repository’s classifier-comparison workflow exists so the team can:
 
-## Role in the future app
+- benchmark multiple classical models,
+- compare accuracy on the same feature table,
+- export the most useful artifacts for application use.
 
-In the completed Plant App, the model output should not be the final answer. It should feed a higher diagnostic layer that combines:
+This makes the project more rigorous than simply choosing one model early and never re-evaluating.
 
-- predicted class,
-- confidence,
-- severity,
-- feature evidence,
-- crop context,
-- later root-linkage rules or probabilities.
+## 7. Interpretability vs performance
 
-## Design principle
+The modeling design reflects an important trade-off.
 
-The modeling layer should always remain scientifically honest:
+### CNN strengths
 
-- classification is evidence,
-- severity is evidence,
-- engineered features are evidence,
-- linkage is a later inference layer,
-- uncertainty should be exposed rather than hidden.
+- very high image-classification performance,
+- end-to-end learning,
+- strong transfer-learning behavior.
+
+### Traditional-ML strengths
+
+- explicit feature pipeline,
+- easier debugging,
+- easier model export and artifact reuse,
+- clearer connection between symptom evidence and prediction.
+
+## 8. Project direction
+
+The updated project is not locked into one model family. Instead, it keeps both:
+
+- a **high-performance CNN benchmark**,
+- a **structured, deployable, interpretable classical pipeline**.
+
+That is a good architecture for a plant-diagnosis project that wants both accuracy and explainability.
+
+## Summary
+
+The modeling strategy should now be read as:
+
+1. use preprocessing to standardize and segment the leaf,
+2. derive either learned or engineered representations,
+3. compare multiple classifiers,
+4. export reusable inference artifacts,
+5. serve predictions through the app layer.
+
+At present, the **deployed app path is feature-based and SVM-driven**, while the broader repo still supports CNN and the full six-classifier benchmark suite.
