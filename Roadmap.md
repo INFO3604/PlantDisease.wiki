@@ -1,79 +1,78 @@
+# Roadmap
+
 ## Phase 1: Implemented foundation
 
-This phase is already strongly represented in the repository.
+This phase is already well represented in the repository.
 
 ### Goals achieved
 
-- modular project structure,
-- preprocessing pipeline,
+- modular preprocessing pipeline,
 - disease segmentation,
 - severity quantification,
-- 55-feature extraction,
+- 109-feature extraction,
 - CNN baselines,
-- six traditional ML baselines,
-- CLI workflows,
-- automated tests,
-- model export support.
+- six traditional ML classifiers,
+- model comparison and export workflow,
+- Streamlit web app,
+- explanations, metrics, and recommendation tabs.
 
-## Phase 2: Clean inference layer
-
-### Goals
-
-- streamline inference workflows,
-- unify evaluation entry points,
-- produce clearer result formatting,
-- improve confidence-aware summaries,
-- prepare reusable app-facing outputs.
-
-## Phase 3: App-facing diagnosis layer
+## Phase 2: Stronger application integration
 
 ### Goals
 
-- user upload flow,
-- crop-specific prediction screens,
-- severity explanation,
-- visual overlays in the results page,
-- history of past scans.
+- standardize artifact generation,
+- simplify app startup,
+- document deployment paths more clearly,
+- align model-export and UI expectations,
+- reduce friction between training and inference.
 
-## Phase 4: Disease linkage engine
+## Phase 3: Better explainability
 
 ### Goals
 
-- define a root-disease ontology for Solanaceae,
-- map leaf symptoms to deeper root-linked possibilities,
-- create rule-based or probabilistic linkage logic,
-- integrate uncertainty handling,
-- support “inspect next” recommendations.
+- surface feature-level explanations,
+- expose classifier confidence more clearly,
+- connect disease masks to text explanations,
+- improve low-confidence user guidance.
+
+## Phase 4: True root-linkage layer
+
+### Goals
+
+- separate explanatory root-cause text from modeled linkage,
+- design a formal root-linkage ontology,
+- create rule-based or probabilistic leaf-to-root reasoning,
+- introduce explicit “check next” decision logic.
 
 ## Phase 5: Multimodal diagnosis
 
 ### Goals
 
-- support leaf + root image input,
-- support metadata such as watering, drainage, and symptom history,
-- compare leaf and root evidence jointly,
-- improve diagnostic confidence.
+- support root image upload,
+- support stem and whole-plant context,
+- accept environment metadata such as irrigation and drainage,
+- compare leaf and root evidence jointly.
 
 ## Phase 6: Productization
 
 ### Goals
 
-- mobile or web interface,
 - persistent scan history,
-- user feedback capture,
-- retraining loop,
-- deployment optimization.
+- deployment-ready packaging,
+- user accounts or session memory,
+- farmer-facing and agronomist-facing views,
+- performance optimization for real-world use.
 
 ## Stretch goals
 
-- explainable AI overlays,
+- explainable feature-importance panels,
 - disease progression tracking,
-- greenhouse dashboards,
-- farmer advisory integration,
-- offline inference support.
+- agronomic intervention logs,
+- offline inference support,
+- multilingual farmer guidance.
 
 ## Strategic direction
 
-The roadmap should preserve one core principle:
+The roadmap should preserve one rule:
 
-> The app must remain honest about what is observed directly, what is predicted by a model, and what is still only a higher-level inference.
+> The app must always distinguish between what was directly detected from the leaf image and what is only an inferred explanation or next-step suggestion.
