@@ -2,7 +2,7 @@
 
 ## Why the project is centered on Solanaceae
 
-Plant App is deliberately centered on the **Solanaceae family** because a narrow crop domain gives the project stronger biological coherence and cleaner machine-learning boundaries.
+SolanaSense is deliberately centered on the **Solanaceae family** because a narrow crop domain gives the project stronger biological coherence and cleaner machine-learning boundaries.
 
 ## Current implemented crop scope
 
@@ -50,7 +50,7 @@ A Solanaceae focus means the app should keep its terminology and outputs aligned
 
 A strong statement for this project is not “this diagnoses all plants.” A stronger and more defensible statement is:
 
-> Plant App is a Solanaceae-focused disease analysis system that currently classifies visible leaf disease and is being extended toward root-linked reasoning.
+> SolanaSense is a Solanaceae-focused disease analysis system that currently classifies visible leaf disease and is being extended toward root-linked reasoning.
 
 ## Future family expansion
 
