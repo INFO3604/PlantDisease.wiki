@@ -1,3 +1,5 @@
+# Solanaceae Focus
+
 ## Why the project is centered on Solanaceae
 
 Plant App is deliberately centered on the **Solanaceae family** because a narrow crop domain gives the project stronger biological coherence and cleaner machine-learning boundaries.
