@@ -1,3 +1,5 @@
+# Disease Linkage Concept
+
 ## Main idea
 
 The defining idea behind Plant App is the relationship between **visible leaf symptoms** and **possible deeper plant problems**, including conditions that may originate in the roots or root zone.
@@ -58,10 +60,9 @@ A later linkage engine could output:
 - ranked follow-up inspections,
 - uncertainty-aware guidance.
 
-
 ## Why engineered features help linkage
 
-The 55-feature vector gives the project a strong basis for future linkage work because structured features are easier to connect to:
+The 109-feature vector gives the project a strong basis for future linkage work because structured features are easier to connect to:
 
 - plant pathology reasoning,
 - expert heuristics,
