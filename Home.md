@@ -1,53 +1,49 @@
 # Plant App Wiki
 
-Welcome to the official wiki for the **Plant App** project.
+Welcome to the official wiki for the **Plant App / SolanaSense** project.
 
-This project is building a **Solanaceae-focused plant disease app** that starts from what the user can actually see on the leaf and then, in later stages, will help the user reason about whether those visible symptoms could be linked to **root-zone or systemic disease conditions**.
+This repository is a **Solanaceae-focused plant disease detection system** built around leaf-image analysis for **pepper, potato, and tomato**. The current codebase combines a preprocessing pipeline, engineered feature extraction, deep-learning models, six traditional classifiers, and a Streamlit web application.
 
 ## What the repository currently does
 
-The current repository already provides a strong technical foundation for the app. It includes:
+The current implementation provides:
 
-- a custom preprocessing pipeline for leaf isolation, shadow correction, disease segmentation, and severity estimation,
+- automated leaf preprocessing with background removal, shadow correction, disease masking, and severity measurement,
+- a **109-feature extraction pipeline** for interpretable traditional machine learning,
 - a transfer-learning CNN pathway,
-- a traditional machine-learning pathway using a **55-feature vector**, and
-- support for **six traditional classifiers**: Random Forest, SVM, Logistic Regression, KNN, XGBoost, and CatBoost.
+- six traditional ML classifiers: **Random Forest, SVM, Logistic Regression, KNN, XGBoost, and CatBoost**,
+- a **web app layer** called **SolanaSense** for end-user diagnosis.
 
-The dataset scope in the current codebase is the Solanaceae subset of **pepper, potato, and tomato**, using **10 classes** from PlantVillage.
+## What the web app currently does
 
-## What makes this project different
+The current Streamlit app allows a user to:
 
-Many plant-image projects stop at classification. Plant App is aiming for a more useful agricultural workflow.
+1. upload or capture a leaf image,
+2. run the preprocessing pipeline,
+3. extract the engineered feature vector,
+4. classify the image using an exported model artifact,
+5. return a diagnosis, confidence summary, severity metrics, disease overlays, recommendations, and a **root-cause explanation layer**.
 
-The long-term idea is:
+That final root-cause layer is important: it is currently an **explanatory knowledge layer attached to a leaf-based prediction**, not a separate root-image model.
 
-1. detect and quantify visible leaf symptoms,
-2. classify likely disease patterns,
-3. expose interpretable evidence such as severity and engineered features,
-4. guide the user toward what should be checked next, including possible **root-linked causes** when appropriate.
-
-That means the project is not only about recognition. It is about building a more explainable **decision-support system** for crop diagnosis.
-
-## Current implementation status
-
-It is important to separate the **implemented code** from the **broader app vision**.
+## Implemented vs planned
 
 ### Implemented now
 
-- preprocessing pipeline,
-- severity quantification,
-- feature extraction,
+- Solanaceae leaf preprocessing,
+- disease segmentation and severity estimation,
+- 109 handcrafted features,
 - CNN training and export,
-- six traditional ML baselines,
-- CLI workflows,
-- automated tests.
+- six traditional classifiers,
+- model-export workflow,
+- Streamlit UI with diagnosis, explanation, metrics, before/after view, and pipeline view.
 
-### Planned next-stage app capability
+### Planned next-stage capability
 
-- explicit leaf-to-root linkage reasoning,
-- root-specific inspection guidance,
-- multimodal diagnosis using leaf + root evidence,
-- mobile or web deployment workflow.
+- direct root-image analysis,
+- explicit leaf-plus-root multimodal diagnosis,
+- stronger root-linkage reasoning engine,
+- more formal deployment and feedback loops.
 
 ## At a glance
 
@@ -56,11 +52,21 @@ It is important to separate the **implemented code** from the **broader app visi
 | Leaf preprocessing | Implemented |
 | Disease segmentation | Implemented |
 | Severity estimation | Implemented |
-| 55-feature extraction | Implemented |
-| CNN baseline | Implemented |
+| 109-feature extraction | Implemented |
+| CNN baselines | Implemented |
 | Six traditional ML classifiers | Implemented |
-| Leaf-to-root linkage engine | Planned |
-| End-user diagnostic app layer | Planned / in progress as project direction |
+| Streamlit web app | Implemented |
+| Root-cause explanation tab | Implemented as knowledge layer |
+| Root image analysis | Planned |
+| Leaf-to-root multimodal diagnosis | Planned |
+
+## Current project character
+
+This repository is no longer just a model-training sandbox. It is now best understood as a **research-to-application pipeline** with three connected layers:
+
+- **analysis layer**: preprocessing, segmentation, severity, features,
+- **model layer**: CNN and traditional classifiers,
+- **application layer**: the SolanaSense web app.
 
 ## Core pages
 
@@ -72,27 +78,28 @@ It is important to separate the **implemented code** from the **broader app visi
 - [[Preprocessing Pipeline]]
 - [[Feature Extraction]]
 - [[Modeling Approach]]
+- [[Web App Interface]]
 - [[App Workflow]]
 - [[Repository Structure]]
 - [[Setup and Usage]]
 - [[Testing and Validation]]
 - [[Roadmap]]
 - [[Glossary]]
-
+- [[References and Notes]]
 
 ## Recommended reading order
 
-If you are new to the project, read these pages first:
+If you are new to the project, start here:
 
 1. [[Project Vision and Scope]]
-2. [[Problem Statement]]
-3. [[Solanaceae Focus]]
-4. [[Disease Linkage Concept]]
-5. [[System Architecture]]
-6. [[Preprocessing Pipeline]]
-7. [[Feature Extraction]]
-8. [[Modeling Approach]]
+2. [[Solanaceae Focus]]
+3. [[System Architecture]]
+4. [[Preprocessing Pipeline]]
+5. [[Feature Extraction]]
+6. [[Modeling Approach]]
+7. [[Web App Interface]]
+8. [[App Workflow]]
 
 ## Summary
 
-Plant App is currently a **leaf-image disease analysis system** with strong preprocessing, interpretable feature engineering, CNN classification, and six traditional ML baselines. Its larger purpose is to grow into a **Solanaceae diagnostic assistant** that can use leaf evidence to support more informed reasoning about possible **root-linked disease states**.
+Plant App is currently a **leaf-image disease analysis and diagnosis platform** for Solanaceae crops. Its present codebase already includes preprocessing, feature engineering, CNN and classical ML benchmarks, exported inference artifacts, and a working Streamlit interface. Its broader future direction is to grow from **leaf-based explanation** into stronger **leaf-to-root diagnostic reasoning**.
