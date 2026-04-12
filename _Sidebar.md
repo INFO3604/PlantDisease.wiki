@@ -1,4 +1,4 @@
-## Plant App Wiki
+## SolanaSense Wiki
 
 - [[Home]]
 - [[Project Vision and Scope]]
