@@ -10,7 +10,7 @@ The app is built around a simple but useful question:
 
 > Can visible leaf symptoms be used not only to classify disease, but also to guide the user toward deeper inspection of possible root-related causes?
 
-That question is what separates Plant App from a basic image classifier.
+That question is what separates SolanaSense from a basic image classifier.
 
 ## Scope of the current repository
 
