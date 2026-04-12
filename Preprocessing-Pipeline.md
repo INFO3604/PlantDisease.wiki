@@ -1,6 +1,8 @@
+# Preprocessing Pipeline
+
 ## Why preprocessing matters
 
-Plant images are rarely clean in practice. Background clutter, lighting variation, and shadows can easily confuse a model. Plant App addresses that with a structured preprocessing pipeline that runs before downstream classification and feature extraction.
+Plant images are rarely clean in practice. Background clutter, shadows, lighting variation, and noisy lesion boundaries can all weaken downstream inference. Plant App addresses that with a structured preprocessing pipeline that runs before feature extraction and classification.
 
 ## Core purpose
 
@@ -12,8 +14,6 @@ The preprocessing layer is designed to:
 - segment visible disease regions,
 - quantify disease severity,
 - produce standardized inputs for later stages.
-
-## Implemented pipeline stages
 
 ## Pipeline flow diagram
 
@@ -33,8 +33,11 @@ flowchart TD
     J --> J2[Disease mask and overlay]
     J --> J3[Shadow mask]
     J --> J4[Severity statistics]
-    J --> J5[Feature extraction inputs]
+    J --> J5[109-feature extraction inputs]
+    J --> J6[Web app visualisation inputs]
 ```
+
+## Implemented pipeline stages
 
 ### 1. Background removal
 
@@ -46,7 +49,7 @@ Images are resized with **Lanczos-4 interpolation** to a standard **300 × 300**
 
 ### 3. Shadow removal
 
-The pipeline uses HSV thresholds to detect shadows on the leaf surface. Shadow pixels are identified using low-value and low-saturation conditions and corrected using local neighbourhood statistics within the leaf region.
+The pipeline uses HSV thresholds to detect shadows on the leaf surface. Shadow pixels are identified using low-value and low-saturation conditions and corrected within the leaf region.
 
 ### 4. Disease segmentation
 
@@ -57,7 +60,7 @@ Disease segmentation uses HSV colour ranges to capture visible symptom types suc
 - reddish-brown tones,
 - dark necrotic tissue.
 
-Morphological cleanup is then applied to reduce noise and remove tiny artefacts.
+Morphological cleanup is then applied to reduce noise and remove small artefacts.
 
 ### 5. Severity calculation
 
@@ -69,31 +72,38 @@ severity_percent = diseased_pixels / total_leaf_pixels × 100
 
 The pipeline also tracks yellow and brown symptom proportions separately.
 
-### 6. Normalization
+### 6. Normalization and downstream packaging
 
-Final outputs are standardized for downstream model use.
+The final outputs are standardized for downstream use in:
+
+- the feature extractor,
+- CNN workflows,
+- disease overlays,
+- the SolanaSense web app.
 
 ## Why this matters for the app
 
-This preprocessing stage does more than clean the image. It creates structured evidence that can support:
+This preprocessing stage does more than clean the image. It creates structured evidence that supports:
 
 - disease overlays,
 - severity reporting,
-- feature extraction,
-- future explanation logic,
-- later root-linkage reasoning.
+- 109-feature extraction,
+- confidence-aware explanation,
+- before/after views in the app,
+- future root-linkage reasoning.
 
 ## Outputs that matter downstream
 
 The preprocessing layer can provide:
 
 - a cleaned leaf image,
+- leaf masks,
 - disease masks,
-- shadow masks,
+- shadow-corrected images,
 - severity percentages,
 - overlay visualizations,
 - symptom pixel statistics.
 
 ## Why it is especially important for linkage
 
-A future root-linked app must be careful about false visual cues. If background clutter or shadows are misread as disease, then any higher-level inference becomes weaker. That makes preprocessing one of the most important trust layers in the entire project.
+A future leaf-to-root assistant must avoid treating shadows or background clutter as disease evidence. If the first visual layer is unreliable, every higher-level explanation becomes weaker. That is why preprocessing is one of the project’s core trust layers.
