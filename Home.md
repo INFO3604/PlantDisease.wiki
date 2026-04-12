@@ -1,4 +1,4 @@
-# Plant App Wiki
+# SolanaSense Wiki
 
 Welcome to the official wiki for the **Plant App / SolanaSense** project.
 
