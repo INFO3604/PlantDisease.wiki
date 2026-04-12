@@ -57,8 +57,7 @@ That final root-cause layer is important: it is currently an **explanatory knowl
 | Six traditional ML classifiers | Implemented |
 | Streamlit web app | Implemented |
 | Root-cause explanation tab | Implemented as knowledge layer |
-| Root image analysis | Planned |
-| Leaf-to-root multimodal diagnosis | Planned |
+| Root image analysis | Implemented |
 
 ## Current project character
 
