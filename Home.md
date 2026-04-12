@@ -84,7 +84,7 @@ This repository is no longer just a model-training sandbox. It is now best under
 - [[Testing and Validation]]
 - [[Roadmap]]
 - [[Glossary]]
-- [[References and Notes]]
+
 
 ## Recommended reading order
 
